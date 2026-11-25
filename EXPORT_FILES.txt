@@ -7,6 +7,9 @@ lean-knowledge/Lumii/CircleGrouping.lean
 lean-knowledge/Lumii/CompactExpansion.lean
 lean-knowledge/Lumii/CoverageThresholds.lean
 lean-knowledge/Lumii/LimitCoverage.lean
+lean-knowledge/Lumii/PlanarCandidates.lean
+lean-knowledge/Lumii/PlanarContacts.lean
+lean-knowledge/Lumii/PlanarFrontier.lean
 lean-knowledge/Lumii/SpatialCoverage.lean
 lean-knowledge/Lumii/SphereDepth.lean
 lean-knowledge/Lumii/SplitSchedule.lean
@@ -32,6 +35,7 @@ research/max-cover-sphere/audit/check_stopped_partition.py
 research/max-cover-sphere/formal/Audit.lean
 research/max-cover-sphere/formal/MaxCover/AnchorSpec.lean
 research/max-cover-sphere/formal/MaxCover/Expansion.lean
+research/max-cover-sphere/formal/MaxCover/PlanarSpec.lean
 research/max-cover-sphere/formal/MaxCover/SphereSpec.lean
 research/max-cover-sphere/formal/MaxCover.lean
 research/max-cover-sphere/formal/check.py

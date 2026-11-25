@@ -2,6 +2,27 @@
 
 This is the test record for *Placing a unit ball to cover the most points in fixed dimension*. Run all eight checks from the [code repository](https://github.com/KrisjanisP/unit-ball-coverage) root with `python3 -B run_geometry_audits.py`, or from the extracted manuscript source bundle with `python3 -B paper/fixed-dimension/review_bundle.py --verify`. The scripts below specify every fixture, generation order, mask and split schedule.
 
+## Calling the planar reference
+
+From the directory containing `src/`, run this with `PYTHONPATH=src python3 -B`.
+The upper circle touches the lower one only at \((0,1)\). Forcing a split
+with the lower circle exercises the parent edge sweep:
+
+```python
+from cutting_column_exact import Circle, member_sign
+from stopped_circle_depth import solve
+
+c, d = Circle(0, 0, 1), Circle(0, 2, 1)  # centre coordinates, squared radius
+value, witness, stats = solve([(c, 1, 0), (d, 1, 0)], [(c,)], trace=True)
+assert value == 2 and all(member_sign(k, *witness) == 0 for k in (c, d))
+assert stats["splits"] == 1
+```
+
+Records have nonnegative integer inside and outside weights; centres and
+squared radii are rational. An empty schedule `[]` scores the root as one
+leaf and needs no split generator. It is an exact reference fallback, not
+the cutting construction with the proved quadratic-time bound.
+
 ## Independent checks and fixtures
 
 The coverage oracle enumerates affinely independent supports of at most D+1 input points, solves rational Gram systems for circumcentres, discards radii greater than one and counts all records in each closed unit ball. It is independent of the stopped-cell search. The circle-cell oracle enumerates circle extrema and intersections with both cell sides, then probes interior event columns and intervals with exact comparisons. The lens audit enumerates support circumcentres for rational inner and outer radius brackets; agreement certifies the target optimum.

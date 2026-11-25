@@ -139,6 +139,31 @@ the Lean reduction, not the runtime or the Python implementation.
   used by unweighted 3D sites; no general real-weight solver or time bound
   is certified.
 
+## A finite planar solver with no outside solver hypothesis
+
+[`PlanarCandidates`](Lumii/PlanarCandidates.lean) instantiates the previous
+contract by a direct search. It tests the origin, the rightmost point of
+each circle, and the contacts of distinct circles. The two
+[circle-intersection formulas](Lumii/PlanarContacts.lean) give exactly the
+points satisfying both rim equations; a tangency gives a single point.
+
+Why can the list replace the entire plane? For any point \(x\), intersect
+all the closed sides that contain it. If the origin is not in that
+intersection, a boundary point satisfies the same sides and lies on some
+rim \(C\). If the mark on \(C\) does not work, take a boundary relative
+to the connected circle \(C\): a different rim is tight there.
+[`exists_feature_retaining`](Lumii/PlanarFrontier.lean) proves this even when
+only exterior sides were requested. The argument preserves both sides at
+an equality, so it works for arbitrary **nonnegative real weights**.
+
+`real_solver_spec` proves that scanning this list attains the maximum over
+the plane. For natural weights, `PlanarCandidates.place_spec` now returns
+an optimal 3D centre, count and exact original indices with **no solver
+argument or optimality hypothesis**. Lean bounds the candidate count by
+\(1+m+2m^2\); the direct method can rescore each candidate against all
+\(m\) circles. It is distinct from the paper's faster cutting algorithm,
+whose running time and space are not Lean-checked.
+
 ## `Lumii.SplitSchedule`
 
 [Source](Lumii/SplitSchedule.lean). An abstract trace selects a seed from a

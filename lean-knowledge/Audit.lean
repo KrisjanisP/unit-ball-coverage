@@ -47,6 +47,19 @@ import Lumii
 #print axioms Lumii.SpatialCoverage.grouped_solver_exact
 #print axioms Lumii.SpatialCoverage.exists_exact_on_groups
 #print axioms Lumii.SpatialCoverage.place_grouped_spec
+#check Lumii.PlanarCandidates.bestOn
+#check Lumii.PlanarCandidates.real_solver_spec
+#check Lumii.PlanarCandidates.place_spec
+#print axioms Lumii.PlanarCandidates.rightMark_on
+#print axioms Lumii.PlanarCandidates.card_pairPoints_le
+#print axioms Lumii.PlanarCandidates.mem_pairPoints_iff
+#print axioms Lumii.PlanarCandidates.exists_feature_retaining
+#print axioms Lumii.PlanarCandidates.card_witnesses_le
+#print axioms Lumii.PlanarCandidates.exists_witness_retaining
+#print axioms Lumii.PlanarCandidates.solve_spec
+#print axioms Lumii.PlanarCandidates.real_solver_spec
+#print axioms Lumii.PlanarCandidates.exact_on_groups
+#print axioms Lumii.PlanarCandidates.place_spec
 #print axioms Lumii.SplitSchedule.seed_potential
 #print axioms Lumii.SplitSchedule.single_component_seed_guard
 #print axioms Lumii.TraversalCounts.decode_surjective

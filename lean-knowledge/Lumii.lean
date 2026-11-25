@@ -8,5 +8,6 @@ import Lumii.CapFrame
 import Lumii.SphereDepth
 import Lumii.SpatialCoverage
 import Lumii.CircleGrouping
+import Lumii.PlanarCandidates
 import Lumii.SplitSchedule
 import Lumii.TraversalCounts
