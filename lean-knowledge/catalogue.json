@@ -1,0 +1,33 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_revision": "4dcd48f9a8a6bc61472af7148f179a36c4b47c75",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "results": [
+    {"name": "Lumii.feasible_becomes_strict", "module": "Lumii.CompactExpansion", "summary": "Positive outward shifts make an existing finite-subset witness strict."},
+    {"name": "Lumii.fixed_subset_expansion", "module": "Lumii.CompactExpansion", "summary": "A fixed subset's feasibility survives all sufficiently small nonnegative shifts on a compact domain."},
+    {"name": "Lumii.compact_expansion_preserves_all_subsets", "module": "Lumii.CompactExpansion", "summary": "One positive shift bound preserves every subset of a finite indexed continuous constraint family."},
+    {"name": "Lumii.certificate_from_preserved_feasibility", "module": "Lumii.CompactExpansion", "summary": "Preserved subset feasibility turns an expanded witness into an original index certificate, not the same point."},
+    {"name": "Lumii.coverage_threshold_iff", "module": "Lumii.CoverageThresholds", "summary": "At least k covered indices is equivalent to a feasible index subset of size at least k."},
+    {"name": "Lumii.thresholds_preserved_of_subsets_preserved", "module": "Lumii.CoverageThresholds", "summary": "Subset feasibility equivalence preserves all attainable coverage thresholds."},
+    {"name": "Lumii.compact_expansion_preserves_coverage_thresholds", "module": "Lumii.CoverageThresholds", "summary": "One positive shift bound preserves all attainable coverage thresholds on a compact domain."},
+    {"name": "Lumii.eventually_covered_labels_subset", "module": "Lumii.LimitCoverage", "summary": "With convergent points and thresholds, every moving covered label eventually satisfies the limiting closed constraint."},
+    {"name": "Lumii.limit_point_optimal", "module": "Lumii.LimitCoverage", "summary": "A convergent dominating family under weakening thresholds has an optimal limit in the domain and eventually the same covered labels."},
+    {"name": "Lumii.closedBall_limit_winner", "module": "Lumii.LimitCoverage", "summary": "Convergent optimal centres for shrinking outward radii attain the limiting closed-ball optimum with the eventual covered index set."},
+    {"name": "Lumii.exists_frontier_member_of_closed_inter", "module": "Lumii.AnchorCoverage", "summary": "A nonempty proper intersection of finitely many closed sets in a preconnected space contains a point on the frontier of an individual member."},
+    {"name": "Lumii.exists_tight_closedBall_max", "module": "Lumii.AnchorCoverage", "summary": "For a nonempty finite family of labelled sites in a nontrivial real normed space and any nonnegative common radius, some globally deepest centre is exactly that distance from a site."},
+    {"name": "Lumii.dist_anchor_le_iff", "module": "Lumii.AnchorCoverage", "summary": "In a real inner-product space, a closed-ball membership test on an anchor sphere is equivalent to a closed inner-product halfspace inequality."},
+    {"name": "Lumii.closedBallDepth_on_anchor", "module": "Lumii.AnchorCoverage", "summary": "On an anchor sphere, the closed cap count is the original closed-ball depth, including distinct labels at the same location."},
+    {"name": "Lumii.optimal_of_anchor_cap_maxima", "module": "Lumii.AnchorCoverage", "summary": "If each anchor returns a cap maximizer, choosing a greatest returned cap depth gives an ambient optimal centre with the exact original label predicates."},
+    {"name": "Lumii.SplitSchedule.seed_potential", "module": "Lumii.SplitSchedule", "summary": "Every prefix of an interval-splitting trace spends at most its initial component count plus aborts, less the components left."},
+    {"name": "Lumii.SplitSchedule.single_component_seed_guard", "module": "Lumii.SplitSchedule", "summary": "A single initial interval and at most 23 wide outcomes per direction imply at most 47 seeds in the abstract trace."},
+    {"name": "Lumii.TraversalCounts.decode_surjective", "module": "Lumii.TraversalCounts", "summary": "Convex-gap encoding represents all finite linear traversal words."},
+    {"name": "Lumii.TraversalCounts.Word.length_decode", "module": "Lumii.TraversalCounts", "summary": "Raw visit count equals the number of letters after decoding."},
+    {"name": "Lumii.TraversalCounts.witnessedCount_eq", "module": "Lumii.TraversalCounts", "summary": "Counting letters with earlier and later witnesses of the same kind removes only that kind's endpoints."},
+    {"name": "Lumii.TraversalCounts.Word.essentialL_eq_witnessedCount", "module": "Lumii.TraversalCounts", "summary": "Essential L counts exactly the L visits having both witnesses."},
+    {"name": "Lumii.TraversalCounts.Word.essentialR_eq_witnessedCount", "module": "Lumii.TraversalCounts", "summary": "Essential R counts exactly the R visits having both witnesses."},
+    {"name": "Lumii.TraversalCounts.Word.concave_le_essential_add", "module": "Lumii.TraversalCounts", "summary": "At most four concave visits per word are omitted by counting essential L/R and all F."},
+    {"name": "Lumii.TraversalCounts.Word.rawLength_le_convex_add_concave", "module": "Lumii.TraversalCounts", "summary": "Raw word length is bounded by interior convex count plus three times the barrier count plus two."},
+    {"name": "Lumii.TraversalCounts.Word.rawLength_le_essential_add", "module": "Lumii.TraversalCounts", "summary": "One word's raw length is bounded by its essential convex, essential L/R, and all F counts, up to fourteen endpoint charges."},
+    {"name": "Lumii.TraversalCounts.sum_rawLength_le_essential_add", "module": "Lumii.TraversalCounts", "summary": "The essential-to-total visit inequality sums over arbitrary word families, counting repetitions."}
+  ]
+}

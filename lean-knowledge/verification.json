@@ -1,0 +1,224 @@
+{
+  "checked_at": "2026-11-25T08:45:27.041554+00:00",
+  "status": "kernel_checked",
+  "project": "/workspace/lumii/research/max-cover-sphere/artifact-repo/research/max-cover-sphere/formal",
+  "theorems": [
+    {
+      "name": "Lumii.feasible_becomes_strict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.fixed_subset_expansion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.compact_expansion_preserves_all_subsets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.certificate_from_preserved_feasibility",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.coverage_threshold_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.thresholds_preserved_of_subsets_preserved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.compact_expansion_preserves_coverage_thresholds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.eventually_covered_labels_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.limit_point_optimal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.closedBall_limit_winner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.exists_frontier_member_of_closed_inter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.exists_tight_closedBall_max",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.dist_anchor_le_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.closedBallDepth_on_anchor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.optimal_of_anchor_cap_maxima",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.SplitSchedule.seed_potential",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.SplitSchedule.single_component_seed_guard",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.decode_surjective",
+      "axioms": []
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.length_decode",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.witnessedCount_eq",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.essentialL_eq_witnessedCount",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.essentialR_eq_witnessedCount",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.concave_le_essential_add",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.rawLength_le_convex_add_concave",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.Word.rawLength_le_essential_add",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Lumii.TraversalCounts.sum_rawLength_le_essential_add",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "mathlib_revision": "4dcd48f9a8a6bc61472af7148f179a36c4b47c75",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "source_sha256": {
+    "library/Audit.lean": "6e6e83a26e8841c0946162b7c767dbf5c5074586de447d9060b7853daa2f7098",
+    "library/Lumii.lean": "6df4652f6deb72695b3ba6d26cfbab24021c4d8ac0eb99a441ac4c038ae43f6a",
+    "library/Lumii/AnchorCoverage.lean": "d3b9b1f78971c1fa9d17a6d08c22f953b1045330de90284ec692cc300624fa9d",
+    "library/Lumii/CompactExpansion.lean": "1abfcc207ec3e498d8d980b66aea30b0de30cb61170d2ceced59d965384b34af",
+    "library/Lumii/CoverageThresholds.lean": "68c3009a7c036b860196d83e35d0043531daf918e336ea39db7673d76634db1f",
+    "library/Lumii/LimitCoverage.lean": "d53b763682520e53476fa0e993d634d7ca97c8e807962d79aff2f718ae103344",
+    "library/Lumii/SplitSchedule.lean": "e47cd3052598b764cc370cce741efa56937812a2920f342dbd3639552e1202c7",
+    "library/Lumii/TraversalCounts.lean": "6db097bace7f4034556d840a63dc276f181605ec8a3eda6b56d57b1400508c12",
+    "library/audit.py": "a78a975bd8e1344bdd2db1c9a75edf5e10789cab6a073241a6573d9002aaacae",
+    "library/catalogue.json": "6645ebc5bae3f431750d9b0453be8f0095246b111a6c488e11bd7111fc83b5e8",
+    "library/lakefile.toml": "437380044a80e7faf152263e71b86c8a98eeec0144a7018e7b028123d17f6007",
+    "library/lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "project/Audit.lean": "e890358f5d2dea697b9482416e730e6fd18737bddf0289a785eb7d68770988fa",
+    "project/MaxCover.lean": "07db7de7e046144d78785c393fde122cec4a0c5cf7be3cedc6db95962357fca1",
+    "project/MaxCover/AnchorSpec.lean": "cc0d156bf55fba0eb3654a9028fe2eb80e24cd100b308ff198d9ea8f5f4c315c",
+    "project/MaxCover/Expansion.lean": "cdca939d1ba7d9d0d3297ca08bdff267fcbdf47923d88d709b46f81b12abaaa5",
+    "project/lake-manifest.json": "20a0a106993ca2a681e874c5f4fad3e4bd83649c20d35c19325248c4233aa7df",
+    "project/lakefile.toml": "83cddb3fae48fd7557166cac8742d9e066e37a04fa7411e5be8db1d06c2c9a81",
+    "project/lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  }
+}

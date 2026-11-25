@@ -1,0 +1,77 @@
+# LUMII reusable formalized results
+
+A source library of reusable lemmas and theorems, not a collection of
+disconnected snippets. Application projects import it as the local Lake
+package `lumiiKnowledge`. There is one authoritative proof source per result.
+
+## Current catalogue
+
+**26 results passed compilation and transitive dependency auditing on
+2026-11-25**, with Lean `4.36.0-rc2` and mathlib revision
+`4dcd48f9a8a6bc61472af7148f179a36c4b47c75`. The current
+`verification.json` binds these results to source/configuration hashes.
+All use at most `propext`, `Classical.choice`, and `Quot.sound` beyond
+Lean's kernel. Checked status applies to their exact statements, not to
+the full maximum-coverage algorithm or its running time.
+
+Machine-searchable entries: [catalogue.json](catalogue.json).
+Plain-language mathematical guide: [CATALOGUE.md](CATALOGUE.md).
+
+| Module | Purpose | Results |
+| --- | --- | --- |
+| `Lumii.CompactExpansion` | Compact-domain threshold expansion and index certificates | 4 |
+| `Lumii.CoverageThresholds` | Indexed coverage counts and attainable thresholds | 3 |
+| `Lumii.LimitCoverage` | Optimality and exact label recovery at a limiting centre | 3 |
+| `Lumii.AnchorCoverage` | A tight optimal centre, exact cap membership, and correctness of selecting the best anchor given cap maximizers | 5 |
+| `Lumii.SplitSchedule` | Pending-component accounting and a conditional 47-seed bound | 2 |
+| `Lumii.TraversalCounts` | Witness counts and total length of traversal words | 9 |
+
+## Reproduce or import
+
+In the canonical workspace the authoritative proof text is only the `.lean` files in this directory
+and its `Lumii/` subdirectory, not the `.lake/` tree. `.lake/` holds compiled output and, in
+an importing project, the mathlib dependency checkout; it is gitignored and
+regenerable. A receipt's `source_sha256` covers the `.lean` sources and
+configuration, not cache bytes.
+
+The existing research workspace already resolves the shared library and
+its pinned mathlib dependency. Reuse that workspace without a second copy
+of mathlib:
+
+```sh
+cd ../research/max-cover-sphere/formal
+lake update
+python3 check.py
+```
+
+To build this package independently, run `lake update`, `lake exe cache get`,
+and `python3 audit.py` here. That creates a separate dependency checkout and
+cache; it is not necessary for the checked research-workspace build.
+
+An importing `lakefile.toml` uses a path relative to itself:
+
+```toml
+[[require]]
+name = "lumiiKnowledge"
+path = "../../../lean-knowledge"
+```
+
+Then import the module by name, or `import Lumii` for the whole library.
+The old `MaxCover` namespace remains
+available through the research project's compatibility module.
+
+## Addition checklist
+
+1. Search this catalogue and mathlib before adding another version.
+2. State the most useful honest generalization, including edge cases.
+3. Keep exploratory or incomplete files in the research project's notes,
+   outside this library. Never substitute a custom assumption for a proof.
+4. Add a catalogue entry and an explicit `#print axioms` line in `Audit.lean`.
+5. Compile, audit, and inspect the actual statement. Update the guide with
+   what is and is not established. A stale receipt is not current evidence.
+6. Import from application projects rather than copying the proof.
+
+The audit is fail-closed on missing tools, changed pins, unfinished proof
+markers, missing theorem-audit output, and unexpected foundational assumptions.
+It records the project workspace used for checking. It is a reproducibility
+aid, not an independent cryptographic attestation of execution.

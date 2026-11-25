@@ -1,0 +1,8 @@
+import MaxCover
+
+#print MaxCover.Feasible
+#print MaxCover.compact_expansion_preserves_all_subsets
+#print axioms MaxCover.feasible_becomes_strict
+#print axioms MaxCover.fixed_subset_expansion
+#print axioms MaxCover.compact_expansion_preserves_all_subsets
+#print axioms MaxCover.certificate_from_preserved_feasibility
