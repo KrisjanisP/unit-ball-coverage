@@ -6,7 +6,7 @@ package `lumiiKnowledge`. There is one authoritative proof source per result.
 
 ## Current catalogue
 
-**26 results passed compilation and transitive dependency auditing on
+**48 results passed compilation and transitive dependency auditing on
 2026-11-25**, with Lean `4.36.0-rc2` and mathlib revision
 `4dcd48f9a8a6bc61472af7148f179a36c4b47c75`. The current
 `verification.json` binds these results to source/configuration hashes.
@@ -23,6 +23,12 @@ Plain-language mathematical guide: [CATALOGUE.md](CATALOGUE.md).
 | `Lumii.CoverageThresholds` | Indexed coverage counts and attainable thresholds | 3 |
 | `Lumii.LimitCoverage` | Optimality and exact label recovery at a limiting centre | 3 |
 | `Lumii.AnchorCoverage` | A tight optimal centre, exact cap membership, and correctness of selecting the best anchor given cap maximizers | 5 |
+| `Lumii.StereographicCaps` | Inverse chart identities and closed disk, exterior and linear cap tests | 9 |
+| `Lumii.CapFrame` | The selected pole misses all regular cap boundaries | 1 |
+| `Lumii.CapClassification` | Full, regular and singleton cap membership on a unit sphere | 2 |
+| `Lumii.SphereDepth` | Rescoring the pole, tips and planar witness; inverse frame and original labels | 3 |
+| `Lumii.SpatialCoverage` | Planar solver contract, optimal sphere point and 3D unit-ball placement | 3 |
+| `Lumii.CircleGrouping` | Coincident supports and the 3D result from weighted planar depth | 4 |
 | `Lumii.SplitSchedule` | Pending-component accounting and a conditional 47-seed bound | 2 |
 | `Lumii.TraversalCounts` | Witness counts and total length of traversal words | 9 |
 

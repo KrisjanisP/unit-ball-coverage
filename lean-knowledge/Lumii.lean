@@ -2,5 +2,11 @@ import Lumii.CompactExpansion
 import Lumii.CoverageThresholds
 import Lumii.LimitCoverage
 import Lumii.AnchorCoverage
+import Lumii.StereographicCaps
+import Lumii.CapClassification
+import Lumii.CapFrame
+import Lumii.SphereDepth
+import Lumii.SpatialCoverage
+import Lumii.CircleGrouping
 import Lumii.SplitSchedule
 import Lumii.TraversalCounts

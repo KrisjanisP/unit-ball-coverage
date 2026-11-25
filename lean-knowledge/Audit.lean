@@ -21,6 +21,32 @@ import Lumii
 #print axioms Lumii.dist_anchor_le_iff
 #print axioms Lumii.closedBallDepth_on_anchor
 #print axioms Lumii.optimal_of_anchor_cap_maxima
+#check Lumii.SpatialCoverage.ExactOnCircles
+#check Lumii.SpatialCoverage.place_spec
+#print axioms Lumii.SphereChart.norm_lift
+#print axioms Lumii.SphereChart.lift_ne_north
+#print axioms Lumii.SphereChart.project_lift
+#print axioms Lumii.SphereChart.lift_project
+#print axioms Lumii.SphereChart.cap_lift_iff_quadratic
+#print axioms Lumii.SphereChart.cap_lift_iff_halfplane
+#print axioms Lumii.SphereChart.transverse_ne_zero
+#print axioms Lumii.SphereChart.cap_lift_iff_side
+#print axioms Lumii.SphereChart.radiusSq_pos
+#print axioms Lumii.SphereChart.chosenFrame_off
+#print axioms Lumii.SphereDepth.singleton_cap_iff
+#print axioms Lumii.SphereDepth.cap_iff_cases
+#print axioms Lumii.SphereDepth.optimal_of_planar_winner
+#print axioms Lumii.SphereDepth.labels_in_frame
+#print axioms Lumii.SphereDepth.best_in_frame
+#print axioms Lumii.SpatialCoverage.exists_exact_on_circles
+#print axioms Lumii.SpatialCoverage.deepestCap_spec
+#print axioms Lumii.SpatialCoverage.place_spec
+#check Lumii.SpatialCoverage.ExactOnGroups
+#check Lumii.SpatialCoverage.place_grouped_spec
+#print axioms Lumii.SpatialCoverage.grouped_score_eq
+#print axioms Lumii.SpatialCoverage.grouped_solver_exact
+#print axioms Lumii.SpatialCoverage.exists_exact_on_groups
+#print axioms Lumii.SpatialCoverage.place_grouped_spec
 #print axioms Lumii.SplitSchedule.seed_potential
 #print axioms Lumii.SplitSchedule.single_component_seed_guard
 #print axioms Lumii.TraversalCounts.decode_surjective

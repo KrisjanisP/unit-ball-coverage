@@ -2,7 +2,8 @@
 
 Companion to *Placing a unit ball to cover the most points in fixed dimension*.
 
-- **Proofs.** Of the 26 [catalogued Lean results](lean-knowledge/CATALOGUE.md), five concern the [anchor reduction](lean-knowledge/Lumii/AnchorCoverage.lean). Some optimum has a site on its boundary. If an exact cap maximizer is supplied for each anchor, choosing the best returned centre is correct. The cap solver and the full time and space bounds are proved in the paper, not certified by Lean.
+- **Proofs.** The [3D placement theorem](lean-knowledge/Lumii/CircleGrouping.lean) now assumes only an exact planar solver on distinct circles, with separate natural weights on the closed disk and closed exterior. It returns an optimal unit-ball centre and exactly its covered indices. The [48-result catalogue](lean-knowledge/CATALOGUE.md) traces this through the anchor, the choice of projection pole, and the comparison with singleton caps. The planar search and the paper's time and space bounds remain outside the checked reduction.
+- **Worked example.** In [the three-site walk](research/max-cover-sphere/formal/MaxCover/SphereSpec.lean), Lean proves the returned centre is exactly `(0,0,1)`, the count is three, and all three labels are returned, for every planar solver meeting the contract.
 - **Code.** The [3D reference solver](research/max-cover-sphere/src/spatial_unit_coverage.py) returns a centre, count and covered indices on rational inputs. The [code companion](research/max-cover-sphere/audit/REPRODUCIBILITY.md) explains what the eight finite checks compare, including how the independent oracles handle tangencies. These tests do not measure the theorem's worst-case bounds.
 - **Citation.** No software DOI has been minted. For now, identify the exact source by its Git commit. When a version is archived, cite that version's DOI in the paper.
 
@@ -26,7 +27,7 @@ lake exe cache get
 python3 -B check.py
 ```
 
-Use the committed Lake manifest for the pinned dependency revisions. `check.py` builds the project and audits the transitive axioms for all 26 results. It writes [a receipt](research/max-cover-sphere/formal/verification.json) bound to the proof sources and configuration. See the [audited declarations](lean-knowledge/Audit.lean) and [unit-radius 3D statements](research/max-cover-sphere/formal/MaxCover/AnchorSpec.lean).
+Use the committed Lake manifest for the pinned dependency revisions. `check.py` builds the project and audits the transitive axioms for all 48 catalogued results. It writes [a receipt](research/max-cover-sphere/formal/verification.json) bound to the proof sources and configuration. See the [audited declarations](lean-knowledge/Audit.lean), [anchor statements](research/max-cover-sphere/formal/MaxCover/AnchorSpec.lean) and [sphere-to-ball examples](research/max-cover-sphere/formal/MaxCover/SphereSpec.lean).
 
 ## Maintainer export
 

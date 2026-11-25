@@ -93,6 +93,52 @@ the fixed-dimensional paper. It works with the original closed balls.
   original covered labels. This contract neither implements the cap
   solver nor bounds its running time.
 
+## From planar circle depth to a 3D ball
+
+Read [`Lumii.SpatialCoverage`](Lumii/SpatialCoverage.lean) for the application.
+`place_spec` assumes an exact solver only for **planar** circles: each active
+label counts on a closed disk or a closed exterior of positive squared
+radius. It concludes that the returned 3D centre attains the maximum count
+and that the returned indices are exactly the labels within distance one of
+that centre. There is no distinctness, spanning or general-position hypothesis.
+The empty family returns the origin and an empty set. The result concerns
+the Lean reduction, not the runtime or the Python implementation.
+
+- [`StereographicCaps`](Lumii/StereographicCaps.lean): `project_lift` and
+  `lift_project` are inverse identities between the plane and the sphere
+  **minus north**. Substitution in a closed cap gives a quadratic inequality.
+  If the normal's last coordinate minus the threshold is negative, the
+  image is a closed disk; if positive, a closed exterior. At zero it is a
+  linear inequality, a genuine half-plane for a regular cap. A nonzero
+  coefficient alone does not imply positive squared radius: `radiusSq_pos`
+  also requires the absolute threshold to be strictly smaller than the norm
+  of the normal.
+- [`CapFrame`](Lumii/CapFrame.lean): `chosenFrame_off` verifies the actual
+  pole rule. Keep north if possible; otherwise choose an abscissa to the
+  right of the vertical boundary lines, then a height above all circles and
+  remaining line crossings there. Reflect the lift of that point to north.
+  In the resulting coordinates no regular cap projects to a line.
+- [`CapClassification`](Lumii/CapClassification.lean) and
+  [`SphereDepth`](Lumii/SphereDepth.lean): the lower extremal threshold
+  gives a full cap, the positive upper one gives a singleton for a nonzero
+  normal, and a zero normal gives a constant test. Count original labels
+  at the pole, all singleton tips and the lifted planar winner. A full
+  count at that lift can exceed its planar count plus the number of full
+  caps, since it may also hit a singleton. `best_in_frame` undoes the
+  reflection and preserves the entire covered index set.
+- [`SpatialCoverage`](Lumii/SpatialCoverage.lean): `deepestCap_spec`
+  discharges the cap-maximizer hypothesis of the previous anchor theorem
+  using the planar contract. `exists_exact_on_circles` shows the contract
+  is nonvacuous by attainment of a bounded natural-valued score. This last
+  proof uses classical choice; it does not construct a fast planar solver.
+- [`CircleGrouping`](Lumii/CircleGrouping.lean): `grouped_score_eq` proves
+  that grouping labels by centre and squared radius preserves the count at
+  every planar point. The inside and outside multiplicities **both** count
+  on the boundary. `place_grouped_spec` therefore needs only a planar solver
+  on distinct circles with these two natural weights. This is the interface
+  used by unweighted 3D sites; no general real-weight solver or time bound
+  is certified.
+
 ## `Lumii.SplitSchedule`
 
 [Source](Lumii/SplitSchedule.lean). An abstract trace selects a seed from a
