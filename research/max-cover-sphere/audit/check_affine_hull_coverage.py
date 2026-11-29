@@ -97,6 +97,43 @@ def lift(coords, origin, basis):
                  for j in range(len(origin)))
 
 
+def tetrahedron_projections():
+    """Compare the ambient optimum with a fixed list of projected instances."""
+    points = [scale(F(3, 5), tuple(map(F, signs))) for signs in
+              [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]
+    zero = (F(0),) * 3
+    require(all(dot(p, p) == F(27, 25) for p in points), 'tetrahedron norms')
+    require(scale(F(1, 4), tuple(sum(p[j] for p in points) for j in range(3))) == zero,
+            'tetrahedron centroid')
+    for face in combinations(points, 3):
+        center = scale(F(1, 3), tuple(sum(p[j] for p in face) for j in range(3)))
+        require(all(dot(sub(p, center), sub(p, center)) == F(24, 25) for p in face),
+                'tetrahedron face distances')
+    ambient_best = oracle(points)
+    require(ambient_best == 3, ('tetrahedron ambient optimum', ambient_best))
+
+    # Planes n.(x - origin) = 0. Keep the four labels even if projections coincide.
+    origin = tuple(map(F, (2, -1, 3)))
+    normals = [(1, 0, 0), (1, 1, 1), (1, 2, 3), (0, 1, 1)]
+    for raw_normal in normals:
+        normal = tuple(map(F, raw_normal))
+        projected = [sub(p, scale(dot(sub(p, origin), normal) / dot(normal, normal), normal))
+                     for p in points]
+        require(all(dot(sub(p, origin), normal) == 0 for p in projected),
+                ('projection not in plane', raw_normal))
+        center, indices = witness(projected, (F(1),) * 3)
+        projected_best = oracle(projected)
+        require(projected_best == 4 and indices == (0, 1, 2, 3)
+                and covered(projected, center) == indices
+                and dot(sub(center, origin), normal) == 0,
+                ('projected optimum', raw_normal, projected_best, indices))
+        if raw_normal == (0, 1, 1):
+            require(projected[0] == projected[1], 'edge-normal projections should coincide')
+        print(f'PASS tetrahedron normal={raw_normal}: ambient={ambient_best} '
+              f'projected={projected_best} indices={indices}')
+    print('PASS tetrahedron: exact finite projections only, not a proof for all orientations')
+
+
 def main():
     # A rational 4D Hadamard orthonormal frame: no nonzero axis is a
     # coordinate axis. The last vector is normal to the embedded 3-flat.
@@ -179,6 +216,7 @@ def main():
         print(f'PASS {name}: k={k} actual-rank={rank} D=4 optimum={expected} '
               f'ambient-center={ambient_center} indices={indices}')
     print(f'PASS {len(cases)} finite cases; exact rational checks, not a proof or benchmark')
+    tetrahedron_projections()
 
 
 if __name__ == '__main__':

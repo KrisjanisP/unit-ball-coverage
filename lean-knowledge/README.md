@@ -7,7 +7,7 @@ package `lumiiKnowledge`. There is one authoritative proof source per result.
 ## Current catalogue
 
 **58 results passed compilation and transitive dependency auditing on
-2026-11-25**, with Lean `4.36.0-rc2` and mathlib revision
+2026-11-29**, with Lean `4.36.0-rc2` and mathlib revision
 `4dcd48f9a8a6bc61472af7148f179a36c4b47c75`. The current
 `verification.json` binds these results to source/configuration hashes.
 All use at most `propext`, `Classical.choice`, and `Quot.sound` beyond
@@ -37,25 +37,32 @@ Plain-language mathematical guide: [CATALOGUE.md](CATALOGUE.md).
 
 ## Reproduce or import
 
-In the canonical workspace the authoritative proof text is only the `.lean` files in this directory
+The proof text is the `.lean` files in this directory
 and its `Lumii/` subdirectory, not the `.lake/` tree. `.lake/` holds compiled output and, in
 an importing project, the mathlib dependency checkout; it is gitignored and
 regenerable. A receipt's `source_sha256` covers the `.lean` sources and
 configuration, not cache bytes.
 
-The existing research workspace already resolves the shared library and
-its pinned mathlib dependency. Reuse that workspace without a second copy
-of mathlib:
+From this directory, use the companion's research workspace and committed
+manifest. On a clean checkout, fetching the pinned dependencies and mathlib
+cache requires network access and the pinned Lean toolchain:
 
 ```sh
 cd ../research/max-cover-sphere/formal
-lake update
-python3 check.py
+lake exe cache get
+python3 -B check.py
 ```
 
-To build this package independently, run `lake update`, `lake exe cache get`,
-and `python3 audit.py` here. That creates a separate dependency checkout and
-cache; it is not necessary for the checked research-workspace build.
+Do not run `lake update` when reproducing the bundled manifest: it can
+change resolved dependency revisions. The checker builds the project and
+shared library, then writes `verification.json` in both directories,
+including the absolute path of the workspace. To preserve the shipped receipts,
+run it in a disposable copy; do not publish a locally generated receipt without
+reviewing its paths. The shipped receipts normalize only the informational
+`project` field to `research/max-cover-sphere/formal`, relative to the archive
+root; the checker itself records an absolute path. Offline reproduction
+requires the pinned toolchain and all matching dependency sources and build
+caches to be available already.
 
 An importing `lakefile.toml` uses a path relative to itself:
 

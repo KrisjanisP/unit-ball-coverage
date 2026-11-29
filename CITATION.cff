@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use the reference code, test instances or formal proofs, please cite this version of the software."
+type: software
+title: "Unit-ball coverage in fixed dimension: reference code and Lean proofs"
+version: "1.0.0"
+authors:
+  - given-names: "Krišjānis"
+    family-names: "Petručeņa"
+    orcid: "https://orcid.org/0009-0008-5713-5914"
+    affiliation: "Institute of Mathematics and Computer Science of the University of Latvia"
+repository-code: "https://github.com/KrisjanisP/unit-ball-coverage"
+abstract: >-
+  Software accompanying the paper "On a unit ball placement problem: covering the
+  most points in fixed dimension". For rational sites in three dimensions, the
+  Python reference returns a centre of an optimal closed unit ball, the number
+  of sites it covers and their original indices. The distribution includes
+  independent finite geometry checks and Lean 4 proofs for a finite planar
+  solver and its use in three-dimensional placement. The faster cutting
+  algorithm's worst-case time and space bounds are proved in the paper.
+keywords:
+  - computational geometry
+  - unit-ball placement
+  - maximum coverage
+  - exact geometric computation
+  - Lean 4

@@ -13,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from check_cubic_anchor_reduction import (add, dot, householder, mul, planar,
                                           require, sub)
 from check_radical_tower_signs import Rational, Quadratic
-from cutting_column_exact import Circle
-from stopped_circle_depth import solve
+from cutting_column_exact import Circle, X, member_sign
+from stopped_circle_depth import Cell, Graph, _leaf_candidates, solve
 from spatial_unit_coverage import _pole, solve as spatial_solve
 from verify import oracle
 
@@ -160,6 +160,38 @@ def reduction(points, totals):
 
 def main():
     totals = Counter()
+    # Inspect the native marks as well as oracle scores: an optimum alone need
+    # not distinguish the two intersections or expose an omitted origin.
+    horizontal = lambda y: Graph(None, 0, F(y))
+    cell = Cell(X(-3), X(3), horizontal(-3), horizontal(3))
+    a, b = Circle(0, 0, 4), Circle(2, 0, 4)
+    marks = list(_leaf_candidates(cell, (a, b)))
+    require(any(x == 0 and y == 0 for x, y in marks), 'missing leaf origin')
+    require(any(x == 2 and y == 0 for x, y in marks), 'missing rightmost mark')
+    pair = [(x, y) for x, y in marks
+            if member_sign(a, x, y) == member_sign(b, x, y) == 0]
+    require(len(pair) == 2 and all(x == 1 for x, _ in pair)
+            and pair[0][1] < 0 < pair[1][1], 'missing same-x contact branch')
+    # Figure 10(b): neither the origin nor a rightmost mark is the winner.
+    moved = (Circle(0, F(1, 2), F(1, 4)), Circle(0, F(3, 2), F(1, 4)))
+    value, pt, _ = solve([(c, 1, 0) for c in moved], [], trace=True)
+    require(value == 2 and pt[0] == 0 and pt[1] == 1, 'isolated leaf tangency')
+    # Each side excludes a mark on equality, including curved graph sides.
+    right = Cell(X(0), X(2), horizontal(-1), horizontal(1))
+    require(not list(_leaf_candidates(right, (Circle(1, 0, 1),))),
+            'vertical boundary or origin admitted')
+    top = Cell(X(-2), X(2), horizontal(-1), horizontal(0))
+    require(not list(_leaf_candidates(top, (Circle(0, 0, 1),))),
+            'horizontal boundary admitted')
+    curved = Cell(X(-1), X(1), horizontal(0), Graph(Circle(0, 0, 1), 1))
+    require(not list(_leaf_candidates(curved, (Circle(-1, 1, 1),))),
+            'curved boundary admitted')
+    value, pt, _ = solve([], [], trace=True)
+    require(value == 0 and pt[0] == 0 and pt[1] == 0, 'empty input convention')
+    value, _, _, _ = check_planar([(a, 1, 1)], [], totals)
+    require(value == 2, 'rightmost leaf mark score')
+    value, _, _, _ = check_planar([(a, 1, 1), (b, 1, 1)], [], totals)
+    require(value == 4, 'pair-contact leaf score')
     # In the preliminary north chart, these include vertical, horizontal
     # and oblique lines and an ordinary circle. The last two constraints
     # nearly share a supporting plane but have different chart types.
@@ -213,7 +245,8 @@ def main():
                 and len(ids) == total, 'standalone exact 3D entry point or witness failed')
     empty, origin, ids = spatial_solve([])
     require((empty, ids) == (0, ()) and origin.covers(z), 'standalone empty input')
-    print(f'PASS: 4 planar fixtures; {len(cases)} 3D fixtures vs oracle')
+    print(f'PASS: 6 planar fixtures; {len(cases)} 3D fixtures vs oracle')
+    print('PASS: leaf origin, rightmost, both contact branches, tangency and strict sides')
     print(f'PASS: exact returned memberships; actual counters {dict(totals)}')
     print('Supplied schedules only; no asymptotic bound claimed.')
 

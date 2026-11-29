@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-11-25T10:06:01.482357+00:00",
+  "checked_at": "2026-11-29T20:12:05.808242+00:00",
   "status": "kernel_checked",
-  "project": "/workspace/lumii/research/max-cover-sphere/artifact-repo/research/max-cover-sphere/formal",
+  "project": "research/max-cover-sphere/formal",
   "theorems": [
     {
       "name": "Lumii.feasible_becomes_strict",

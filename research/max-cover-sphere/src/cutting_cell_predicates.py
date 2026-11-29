@@ -7,8 +7,12 @@ from cutting_column_exact import X, constant_y, contacts, height, member_sign
 from exact_circle_geometry import surd_sign
 
 
-def circle_meets_open_cell(cell, c):
-    """Whether the positive circle boundary meets the open cell (U)."""
+def circle_cell_side(cell, c):
+    """-1 inside throughout, +1 outside throughout, 0 for a rim conflict.
+
+    Extremal powers over the closure certify the constant side as well as
+    the conflict. Zero at a corner is not an intersection with the open cell.
+    """
     signs = set()
     for x in (cell.start, cell.end):
         low, high = cell.low.at(x), cell.high.at(x)
@@ -16,6 +20,8 @@ def circle_meets_open_cell(cell, c):
         y = constant_y(x, c.y)
         if low <= y <= high:
             signs.add(member_sign(c, x, y))
+    if -1 in signs and 1 in signs:
+        return 0
 
     x = X(c.x)
     if cell.start <= x <= cell.end:
@@ -41,7 +47,16 @@ def circle_meets_open_cell(cell, c):
             if (cell.start <= x <= cell.end
                     and eps*uy*side.sign >= 0):
                 signs.add(surd_sign(d.r2 + u2 - c.r2, -2*eps*u2, q))
-    return -1 in signs and 1 in signs
+    if -1 in signs:
+        return 0 if 1 in signs else -1
+    if 1 in signs:
+        return 1
+    raise ArithmeticError("circle power cannot vanish throughout an open cell")
+
+
+def circle_meets_open_cell(cell, c):
+    """Whether the positive circle boundary meets the open cell (U)."""
+    return circle_cell_side(cell, c) == 0
 
 
 def circles_contact_in_open_cell(cell, c, d):

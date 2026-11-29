@@ -5,17 +5,20 @@
 and a positive common denominator; ``centre.covers(p)`` tests original
 Euclidean membership. No oracle or perturbation is used by the solver.
 
-The default split schedule batches supports in input-derived order. It is
-not the general small-sample construction proving the cubic bound. The
-column reference backend also uses rational separation rather than real
-midpoints, so no polynomial bit-time or cubic implementation bound is claimed.
+Default: budget-checked stopped cuts with a deterministic root restart.
+``method='sweep'`` substitutes whole-rim sorting using the same exact kernel
+and lift. Python rational and radical-predicate costs are not unit-time
+real-RAM operations.
 """
+from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import groupby
 
 from cutting_column_exact import Circle, _add, _neg, _mul, _one_root_sign
 from stopped_circle_depth import solve as planar_depth
+from whole_rim_depth import solve as sweep_depth
+from cutting_trace_catalogue import paper_selector, sufficient_rho
 
 
 def _dot(a, b):
@@ -131,8 +134,34 @@ def _disks(regular, pole):
     return records
 
 
-def solve(points, *, schedule=None):
-    """Optionally pass schedule(distinct_supports) -> iterable of split batches."""
+def _trial_sample(cell, circles, box, rho):
+    # Evenly spaced order statistics; admissibility is checked geometrically.
+    k = len(circles)
+    n = min(rho, k - k//rho)
+    ordered = sorted(circles, key=lambda c: (c.x, c.y, c.r2))
+    return tuple(ordered[(2*i+1)*k//(2*n)] for i in range(n))
+
+
+def solve(points, *, method='cutting', rho=3, leaf_size=4, stats=None, schedule=None):
+    """Return (count, centre, indices) for exact rational input.
+
+    'box-cut' and 'fast-sweep' share a packed integer kernel and incumbent
+    across anchors. 'box-cut' tries spatial filtering before the stopped-cut
+    fallback; 'fast-sweep' sorts the same projected rims.
+    ``rho`` sets the cheap trial's level thresholds. On rejection the cutting
+    method starts afresh with the conservative net construction. ``adaptive``
+    names the unchecked singleton-split experiment. An explicit legacy
+    ``schedule(supports)`` still selects the prescribed-splits consumer.
+    A supplied Counter records work across all anchors.
+    """
+    if method not in ('cutting', 'sweep', 'adaptive', 'box-cut', 'box-leaf', 'fast-sweep') or (schedule is not None and method != 'cutting'):
+        raise ValueError("choose one planar method or an explicit schedule")
+    if type(rho) is not int or rho < 2 or type(leaf_size) is not int or leaf_size < 1:
+        raise ValueError("rho must be >= 2 and leaf_size >= 1 (integers)")
+    if method in ('box-cut', 'box-leaf', 'fast-sweep'):
+        from spatial_fast import solve as packed_solve
+        return packed_solve(points, method=method, rho=rho, stats=stats)
+    totals = Counter() if stats is None else stats
     original = [tuple(map(F, p)) for p in points]
     if any(len(p) != 3 for p in original):
         raise ValueError("expected three coordinates per point")
@@ -160,10 +189,26 @@ def solve(points, *, schedule=None):
         pole = _pole(regular)
         consider(Centre.rational(tuple(x+y for x, y in zip(p, pole))))
         records = _disks(regular, pole)
-        supports = tuple(dict.fromkeys(c for c, _, _ in records))
-        levels = (schedule(supports) if schedule is not None else
-                  (supports[i:i+2] for i in range(0, len(supports), 2)))
-        value, pt, _ = planar_depth(records, levels)
+        if schedule is not None:
+            supports = tuple(dict.fromkeys(c for c, _, _ in records))
+            value, pt, detail = planar_depth(records, schedule(supports))
+        elif method == 'sweep':
+            value, pt, detail = sweep_depth(records)
+        elif method == 'adaptive':
+            value, pt, detail = planar_depth(records, leaf_size=leaf_size)
+        else:
+            proof_rho = sufficient_rho()
+            value, pt, detail = planar_depth(
+                records, rho=rho, cell_budget=64,
+                selector=lambda cell, cs, box: _trial_sample(cell, cs, box, rho),
+                fallback_rho=proof_rho, fallback_selector=paper_selector(proof_rho, totals))
+        totals['anchors'] += 1
+        totals['regular_caps'] += len(records)
+        for key, val in detail.items():
+            if key.startswith(('max_', 'deepest_', 'trial_max_', 'trial_deepest_')):
+                totals[key] = max(totals.get(key, 0), val)
+            else:
+                totals[key] += val
         actual = consider(Centre.from_plane(p, pole, pt))
         if actual < weight+value:
             raise ArithmeticError("inverse projection lost covered weight")
