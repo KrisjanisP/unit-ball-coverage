@@ -3,6 +3,7 @@ message: "If you use the reference code, test instances or formal proofs, please
 type: software
 title: "Unit-ball coverage in fixed dimension: reference code and Lean proofs"
 version: "1.0.0"
+license: MIT
 authors:
   - given-names: "Krišjānis"
     family-names: "Petručeņa"

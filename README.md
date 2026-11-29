@@ -38,8 +38,10 @@ python3 -B check.py
 
 Use the committed Lake manifest. A first installation needs network access for the pinned toolchain, dependencies and mathlib cache. The check builds the project and audits the transitive axioms for all **58 catalogued declarations**; it writes fresh receipts. The [proof library guide](lean-knowledge/README.md) explains their scope and fingerprints. No external research dataset is required.
 
-## Citation and source provenance
+## Citation, license and source provenance
 
 [CITATION.cff](CITATION.cff) identifies the software and author. Cite the **software version** you used, separately from the paper. The companion's release version is independent of the internal Lean package version.
+
+The code and Lean proofs are licensed under the [MIT License](LICENSE). Copyright (c) 2026 Krišjānis Petručeņa.
 
 [EXPORT_FILES.txt](EXPORT_FILES.txt) lists the original sources copied into this distribution. Reader documentation and verification receipts are maintained separately. The maintainer's `python3 -B export_sources.py --check` compares the copy with the original development workspace; it is not needed to run the archive.
