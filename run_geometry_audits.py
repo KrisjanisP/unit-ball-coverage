@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the manuscript's 13 finite geometry audits with stock Python."""
+"""Run the manuscript's 14 finite geometry audits with stock Python."""
 import os
 from pathlib import Path
 import subprocess
@@ -11,7 +11,7 @@ CHECKS = ('stopped_circle_depth', 'stopped_partition', 'cutting_cell_predicates'
           'cutting_level_budget', 'cutting_greedy_net', 'cutting_trace_catalogue',
           'cutting_merge_net', 'cutting_merge_reduce', 'fixed_dimension_cap_lift',
           'affine_hull_coverage', 'rational_lens_brackets',
-          'spatial_miss_peeling', 'spatial_reflected_lift')
+          'spatial_miss_peeling', 'spatial_reflected_lift', 'singleton_tip_transfer')
 for name in CHECKS:
     cmd = [sys.executable, '-B', f'audit/check_{name}.py']
     if name == 'fixed_dimension_cap_lift':

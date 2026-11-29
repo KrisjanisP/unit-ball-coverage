@@ -24,7 +24,7 @@ The first two sites are exactly two units apart. Their midpoint is the only cent
 
 | Evidence | Where to start |
 | --- | --- |
-| **13 finite geometry audits.** Run `python3 -B run_geometry_audits.py` at the archive root. Includes coplanar and lower-rank inputs, tangencies, missed-site search, reflected feasibility and the rational lower-bound construction. | [Test record](research/max-cover-sphere/audit/REPRODUCIBILITY.md) |
+| **14 finite geometry audits.** Run `python3 -B run_geometry_audits.py` at the archive root. Includes coplanar and lower-rank inputs, tangencies, missed-site search, reflected feasibility, singleton-tip transfer controls and the rational lower-bound construction. | [Test record](research/max-cover-sphere/audit/REPRODUCIBILITY.md) |
 | **Lean 4 proofs.** The finite planar candidate solver maximises depth for nonnegative weights on closed disks and their closed exteriors. Combined with the 3D reduction it gives an optimal placement, count and labels. | [Catalogue](lean-knowledge/CATALOGUE.md) · [checked examples](research/max-cover-sphere/formal/MaxCover/PlanarSpec.lean) · [verification receipt](research/max-cover-sphere/formal/verification.json) |
 | **Algorithmic bounds.** The proof of the quadratic-time, linear-workspace planar cutting algorithm and the fixed-dimensional bounds is in the paper. The Lean solver is a different, direct candidate scan; the Python checks are finite and do not establish asymptotic bounds. | [Implementation notes](research/max-cover-sphere/benchmarks/three_d/IMPLEMENTATION.md) |
 

@@ -1,6 +1,6 @@
 # Code reproducibility companion
 
-This is the test record for *On a unit ball placement problem: covering the most points in fixed dimension*. From the extracted repository root run `python3 -B run_geometry_audits.py` with Python 3. The 13 standard-library audits specify their fixtures, generation order, masks and split schedules. They are finite checks, not proofs of resource bounds.
+This is the test record for *On a unit ball placement problem: covering the most points in fixed dimension*. From the extracted repository root run `python3 -B run_geometry_audits.py` with Python 3. The 14 standard-library audits specify their fixtures, generation order, masks and split schedules. They are finite checks, not proofs of resource bounds.
 
 ## Calling the planar reference
 
@@ -39,6 +39,7 @@ The coverage oracle enumerates affinely independent supports of at most D+1 inpu
 - [Lens brackets](check_rational_lens_brackets.py): 11 inputs, seven distinct (including the paper's lens example) and four repeated-source controls.
 - [3D missed-site search](check_spatial_miss_peeling.py): compares winning counts and returned labels against an all-subset oracle on 21 inputs. Separate controls check the three-site counterexample and a closed circle contact scoring five between gaps scoring three.
 - [Reflected feasibility test](check_spatial_reflected_lift.py): compares 18 enclosing balls in four dimensions with independently computed hull projections. Four additional fixtures check the manuscript's squared-radius threshold and the directions it returns.
+- [Singleton-tip transfer](check_singleton_tip_transfer.py): nine fixtures and 24 seeded cases check exact witnesses and independent planar maxima for the finite encoding, including repeated tips and negative controls. This is not a general weighted-site search or a complexity-bound implementation.
 
 ## Proposal limits
 

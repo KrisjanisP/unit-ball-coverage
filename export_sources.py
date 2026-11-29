@@ -29,7 +29,7 @@ if not (project / 'paper/fixed-dimension/review_bundle.py').is_file():
     raise SystemExit('Maintainer export needs the original development workspace; '
                      'use run_geometry_audits.py to test this distribution.')
 
-# Check both the paper's 13 roots and its static local import closure. Additional
+# Check both the paper's 14 roots and its static local import closure. Additional
 # listed sources are intentional historical extras and are retained.
 review = runpy.run_path(str(project / 'paper/fixed-dimension/review_bundle.py'))
 # Parse rather than execute the standalone runner.

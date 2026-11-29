@@ -31,6 +31,7 @@ research/max-cover-sphere/audit/check_cutting_trace_catalogue.py
 research/max-cover-sphere/audit/check_fixed_dimension_cap_lift.py
 research/max-cover-sphere/audit/check_radical_tower_signs.py
 research/max-cover-sphere/audit/check_rational_lens_brackets.py
+research/max-cover-sphere/audit/check_singleton_tip_transfer.py
 research/max-cover-sphere/audit/check_spatial_miss_peeling.py
 research/max-cover-sphere/audit/check_spatial_reflected_lift.py
 research/max-cover-sphere/audit/check_stopped_circle_depth.py
