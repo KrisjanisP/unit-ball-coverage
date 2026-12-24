@@ -66,7 +66,8 @@ The first command downloads compiled mathlib files for the pinned
 revision. The second builds both libraries, rejects `sorry`, new axioms and
 `native_decide`, prints the axioms behind every catalogued result, and
 writes [verification.json](verification.json) with the hashes of all
-sources. A plain `lake build` checks the proofs but not the axioms.
+sources. This took 26 minutes with three threads. A plain `lake build`
+checks the proofs but not the axioms.
 
 Lean is pinned to `v4.36.0-rc2` and mathlib to
 `4dcd48f9a8a6bc61472af7148f179a36c4b47c75`.
