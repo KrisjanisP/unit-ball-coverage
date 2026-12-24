@@ -1,5 +1,7 @@
 # Covering the most points with a unit ball
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598883.svg)](https://doi.org/10.5281/zenodo.25598883)
+
 Lean 4 proofs, reference code and experiments for
 
 > K. Petručeņa, *On a unit ball placement problem: covering the most points in fixed dimension*, [arXiv:2611.41110](https://arxiv.org/abs/2611.41110).
@@ -65,7 +67,7 @@ If the rotation between two scans is known, each proposed match votes for a tran
 | [`audit/`](audit/README.md) | Independent checks of the solver, the constructions and the registration results |
 | [`benchmarks/registration/`](benchmarks/registration/README.md) | Registration study: programs, results and timing logs |
 
-The tag [`v1.0.0`](https://github.com/KrisjanisP/unit-ball-coverage/tree/v1.0.0) is the version cited in arXiv v1 and archived as [10.5281/zenodo.24682728](https://doi.org/10.5281/zenodo.24682728). It has an older directory layout and 58 Lean results.
+Releases from 1.1.0 on are archived at [10.5281/zenodo.25598883](https://doi.org/10.5281/zenodo.25598883), which always leads to the latest one. The tag [`v1.0.0`](https://github.com/KrisjanisP/unit-ball-coverage/tree/v1.0.0) is the version cited in arXiv v1 and archived separately as [10.5281/zenodo.24682728](https://doi.org/10.5281/zenodo.24682728). It has an older directory layout and 58 Lean results.
 
 ## Use of AI
 

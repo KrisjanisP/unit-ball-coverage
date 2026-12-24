@@ -4,6 +4,7 @@ type: software
 title: "Unit-ball coverage in fixed dimension: Lean proofs and reference code"
 version: "1.1.0"
 date-released: "2026-12-24"
+doi: "10.5281/zenodo.25598884"
 license: MIT
 authors:
   - given-names: "Krišjānis"
