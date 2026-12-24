@@ -1,6 +1,7 @@
 # Covering the most points with a unit ball
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598883.svg)](https://doi.org/10.5281/zenodo.25598883)
+[![ORCID 0009-0008-5713-5914](https://img.shields.io/badge/ORCID-0009--0008--5713--5914-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0008-5713-5914)
 
 Lean 4 proofs, reference code and experiments for
 
