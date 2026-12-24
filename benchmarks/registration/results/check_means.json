@@ -1,0 +1,177 @@
+{
+  "status": "verified",
+  "manifest_sha256": "3ad007793314987848ce224a1c5afdeabab70770bbce33e64cd760c03ad067ab",
+  "report_sha256": {
+    "clique": "3d4901568b1d2cb16eb67bd3f0ac56020a7eef2d677e241d7b2bafa151043754",
+    "means": "854090d6445114c6b035ee3572b3edac3bd63c6015aa64db9c1d8abf8b8f99de"
+  },
+  "script_sha256": {
+    "check_means.py": "cb3576c9cf7620e3a191d82fbb66f7aca7f79b55df019c6f191fe315298bf7b4",
+    "verify.py": "14f417e0d08c481c31bd8053140577d940515a45c78817d6f1f8ebf9681fc037",
+    "clique.py": "632f484b44b473090e8e014ce39925e45773758d90cacf8fc6f357271498c065",
+    "means.py": "6b87e52fd939f573e1daad0d979d2ebc5e8ef94924544c967167d6a993162253"
+  },
+  "delta": "1/100000000",
+  "cases": [
+    {
+      "id": "studyroom",
+      "data_sha256": "0ec24b4e85a84c89c719f4697fe22a78346e3b1f1e866e60606fcfcfd09ed074",
+      "n": 1298,
+      "radius": "1/20",
+      "clique_size": 160,
+      "number_of_maxima": 2,
+      "min_mean_count": 153,
+      "max_mean_count": 153,
+      "histogram": [
+        [
+          153,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hotel",
+      "data_sha256": "cb77be31d74d2cdf0614c2286ddecde202f9651146f5adb691a4b977c6fcba65",
+      "n": 888,
+      "radius": "1/20",
+      "clique_size": 38,
+      "number_of_maxima": 4,
+      "min_mean_count": 32,
+      "max_mean_count": 34,
+      "histogram": [
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          2
+        ],
+        [
+          34,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "loop-closure",
+      "data_sha256": "cc4e14503be482e1ca473aba82ac82a1baf783903de234cdc056d673faa50d9d",
+      "n": 5604,
+      "radius": "3/10",
+      "clique_size": 56,
+      "number_of_maxima": 3,
+      "min_mean_count": 52,
+      "max_mean_count": 53,
+      "histogram": [
+        [
+          52,
+          2
+        ],
+        [
+          53,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gazebo",
+      "data_sha256": "24490e75f78b4595b1796b4d363da64faa35c062ec397a0ac3b4a1379dead0ed",
+      "n": 5039,
+      "radius": "1/10",
+      "clique_size": 210,
+      "number_of_maxima": 16,
+      "min_mean_count": 195,
+      "max_mean_count": 198,
+      "histogram": [
+        [
+          195,
+          1
+        ],
+        [
+          196,
+          10
+        ],
+        [
+          197,
+          2
+        ],
+        [
+          198,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "forest",
+      "data_sha256": "9cc8094a980cc2863b02edfcbb7da09d55b91b646547a0984b73f3a8924d4b5e",
+      "n": 5413,
+      "radius": "1/10",
+      "clique_size": 110,
+      "number_of_maxima": 12,
+      "min_mean_count": 102,
+      "max_mean_count": 106,
+      "histogram": [
+        [
+          102,
+          3
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          104,
+          6
+        ],
+        [
+          105,
+          1
+        ],
+        [
+          106,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "low-overlap",
+      "data_sha256": "b3108d16d3ecd8c96ce10929cb6491f3d7e065b5c901d708702244215f6c0a6a",
+      "n": 925,
+      "radius": "1/20",
+      "clique_size": 23,
+      "number_of_maxima": 4,
+      "min_mean_count": 18,
+      "max_mean_count": 20,
+      "histogram": [
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "resso",
+      "data_sha256": "ba1b9e7f01d05d778ba3c6551d6fefa62a652819faf56f89aa1a9071c02a2d38",
+      "n": 2439,
+      "radius": "1/20",
+      "clique_size": 39,
+      "number_of_maxima": 1,
+      "min_mean_count": 32,
+      "max_mean_count": 32,
+      "histogram": [
+        [
+          32,
+          1
+        ]
+      ]
+    }
+  ]
+}

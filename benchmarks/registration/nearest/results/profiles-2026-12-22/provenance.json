@@ -1,0 +1,411 @@
+{
+  "binary": {
+    "path": "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/v2/nearest-rebuilt",
+    "sha256": "03e6b2b735cbe22d486cda4b4f2e9df2efeff0f1c6de2519d723d4942c8fb5ec"
+  },
+  "case_order": [
+    "studyroom",
+    "hotel",
+    "loop-closure",
+    "gazebo",
+    "forest",
+    "low-overlap",
+    "resso"
+  ],
+  "cases": {
+    "forest": {
+      "n": 5413,
+      "optimum": 108,
+      "scale": "500000000000000000000000000000000000000",
+      "seed_count": 101,
+      "stdin_sha256": "3bd916f1df7fa676b1a87b9b686f5056243a6cee6318d5dfec0a7cbc6de5c4af",
+      "union_rows": 263
+    },
+    "gazebo": {
+      "n": 5039,
+      "optimum": 203,
+      "scale": "100000000000000000000000000000000000000",
+      "seed_count": 193,
+      "stdin_sha256": "a9c4bb712249429ce6c0ff37fd50e902153c1a4901b1f829fbffccc95ebc88f6",
+      "union_rows": 421
+    },
+    "hotel": {
+      "n": 888,
+      "optimum": 36,
+      "scale": "1000000000000000000000000000000000000",
+      "seed_count": 27,
+      "stdin_sha256": "a7b020dceac4ac80b1337ca9b6be88c401117a71e053dc5c520e09118ac41f9e",
+      "union_rows": 117
+    },
+    "loop-closure": {
+      "n": 5604,
+      "optimum": 53,
+      "scale": "5000000000000000000000000000000000000",
+      "seed_count": 42,
+      "stdin_sha256": "6ff191889362c20235b0f4ad86e7ded34c97abff93cdb81dfb99eea62dacfbca",
+      "union_rows": 373
+    },
+    "low-overlap": {
+      "n": 925,
+      "optimum": 22,
+      "scale": "2500000000000000000000000000000000000",
+      "seed_count": 13,
+      "stdin_sha256": "31d0009dffbc0653a48d9fca048b3f5980f64184589535e0bc19ddf3ec0cba82",
+      "union_rows": 97
+    },
+    "resso": {
+      "n": 2439,
+      "optimum": 36,
+      "scale": "500000000000000000000000000000000000",
+      "seed_count": 31,
+      "stdin_sha256": "5f853fd3ba8eaf218acc356cea7c1e67434507aaf0253ecb106b5391113d4bc2",
+      "union_rows": 108
+    },
+    "studyroom": {
+      "n": 1298,
+      "optimum": 157,
+      "scale": "500000000000000000000000000000000000",
+      "seed_count": 139,
+      "stdin_sha256": "56d2cf534698d514a95ccc42fc2982ce2918217258ae20a971bce5ee105e4dd4",
+      "union_rows": 295
+    }
+  },
+  "child_affinity": [
+    6
+  ],
+  "child_env": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "commands": {
+    "union": [
+      "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/v2/nearest-rebuilt",
+      "--profile",
+      "--union"
+    ],
+    "whole": [
+      "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/v2/nearest-rebuilt",
+      "--profile"
+    ]
+  },
+  "cpu": 6,
+  "cpu_model": "Intel(R) Xeon(R) Gold 6442Y",
+  "driver": {
+    "path": "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/pilots/run_profiles.py",
+    "sha256": "d8b5b7b9cecf32f107cbfec9abfc2665712fb1a8ea79d9977ce338848c68bf94"
+  },
+  "errors": [],
+  "finished_utc": "2026-12-22T12:25:06.873582+00:00",
+  "flags": {
+    "union": [
+      "--profile",
+      "--union"
+    ],
+    "whole": [
+      "--profile"
+    ]
+  },
+  "frontier_comparisons": {
+    "forest": "equal",
+    "gazebo": "equal",
+    "hotel": "equal",
+    "loop-closure": "equal",
+    "low-overlap": "equal",
+    "resso": "equal",
+    "studyroom": "equal"
+  },
+  "host": {
+    "machine": "x86_64",
+    "node": "c54391ac8c18",
+    "processor": "",
+    "release": "6.8.0-149-generic",
+    "system": "Linux",
+    "version": "#149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026"
+  },
+  "input_dir": "/tmp/opencode-runtime/opencode/sphere-alg26/registration-inputs",
+  "inputs_sha256": {
+    "forest.json": "9cc8094a980cc2863b02edfcbb7da09d55b91b646547a0984b73f3a8924d4b5e",
+    "gazebo.json": "24490e75f78b4595b1796b4d363da64faa35c062ec397a0ac3b4a1379dead0ed",
+    "hotel.json": "cb77be31d74d2cdf0614c2286ddecde202f9651146f5adb691a4b977c6fcba65",
+    "loop-closure.json": "cc4e14503be482e1ca473aba82ac82a1baf783903de234cdc056d673faa50d9d",
+    "low-overlap.json": "b3108d16d3ecd8c96ce10929cb6491f3d7e065b5c901d708702244215f6c0a6a",
+    "manifest.json": "3ad007793314987848ce224a1c5afdeabab70770bbce33e64cd760c03ad067ab",
+    "resso.json": "ba1b9e7f01d05d778ba3c6551d6fefa62a652819faf56f89aa1a9071c02a2d38",
+    "studyroom.json": "0ec24b4e85a84c89c719f4697fe22a78346e3b1f1e866e60606fcfcfd09ed074"
+  },
+  "invocation": [
+    "python3",
+    "-B",
+    "run_profiles.py",
+    "../../registration-inputs",
+    "--root",
+    "/workspace/lumii/research/max-cover-sphere",
+    "--source",
+    "../v2/nearest.cpp",
+    "--binary",
+    "../v2/nearest-rebuilt",
+    "--output-dir",
+    "profiles-2026-12-22",
+    "--cpu",
+    "6",
+    "--timeout",
+    "120"
+  ],
+  "parent_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "prepare_driver": {
+    "path": "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/pilots/bench_nearest.py",
+    "sha256": "5f5c12d2066089f888ad818c00e3296433fe5656ddadba80eb5abf8ad0c283a9"
+  },
+  "python": "3.14.10 (main, Oct 25 2026, 17:12:00) [GCC 15.3.0]",
+  "registration_pins": {
+    "depth.py": "dc877cc0149321f6bb98bfa0cbe97d7f621414b7ff549c110554c254a2cb7d13",
+    "inputs.sha256": "ea08ef55056b04302c7f2165761ab7c0cd5dd6d7f1f3463e8d4b1c504631bc96",
+    "results/depth.json": "fcb38a1d64c727193dca30cd0a96768aa370b9f00bc6fffc0e7071cfb992dc13"
+  },
+  "root": "/workspace/lumii/research/max-cover-sphere",
+  "scale_policy": {
+    "denominator": "LCM of exact vote, radius and seed denominators",
+    "extra_bits": 0
+  },
+  "schema": 1,
+  "source": {
+    "path": "/tmp/opencode-runtime/opencode/sphere-alg26/contacts/v2/nearest.cpp",
+    "sha256": "e8b2434a51ce6fc7f08ee8a7da8b4fba594e77b7ab6d09592de00bb404e4845f"
+  },
+  "started_utc": "2026-12-22T12:24:54.207393+00:00",
+  "status": "verified",
+  "stream_hashes": "Hash of bytes read; complete means the stream reached EOF.",
+  "stream_limit_bytes": 8388608,
+  "timeout_s": 120.0,
+  "timing": "Untimed controls. Keep the emitted timing fields in the raw result logs only; do not compare these times or use them as benchmark measurements.",
+  "trials": {
+    "union": {
+      "forest": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 9762,
+          "complete": true,
+          "sha256": "e1e912591acde081770cf86c063fd87cc47a0be8d82f4ee6cc42f6f920bfa0ce"
+        }
+      },
+      "gazebo": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 12428,
+          "complete": true,
+          "sha256": "44a60e0514e86cec8ded8cbbaedbffb4b8c442124b0fceed09d42c5ef72ca52e"
+        }
+      },
+      "hotel": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 10520,
+          "complete": true,
+          "sha256": "0422286d882b8e34c30707fdfd0fe37eb603006a0ed811e73eea15afc23113a5"
+        }
+      },
+      "loop-closure": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 13832,
+          "complete": true,
+          "sha256": "dbc02ec575702112f4ed7ca53aa56df8dc98688c317ff654fdbf380b50c057b9"
+        }
+      },
+      "low-overlap": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 11950,
+          "complete": true,
+          "sha256": "9fb111d6608316cfceffb7143009a482c6ff31471c209409cb8265e603244797"
+        }
+      },
+      "resso": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6204,
+          "complete": true,
+          "sha256": "d331aba4d7845ab762a410903bbb82f0afc962f543a11e511db0d4e272830af9"
+        }
+      },
+      "studyroom": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 22755,
+          "complete": true,
+          "sha256": "c2b322c3717446609970983d0f244d58c9a092e1580ca2251ae4bc50c90d5ec6"
+        }
+      }
+    },
+    "whole": {
+      "forest": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 9764,
+          "complete": true,
+          "sha256": "961743fc2b7e6b2a484053b9142e35aad054104388d4138c6f8ffbbd52559c13"
+        }
+      },
+      "gazebo": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 12430,
+          "complete": true,
+          "sha256": "f4625a26b1578dee871600a6a9ea9af73128c56700766e71a8d87fc6eebf5749"
+        }
+      },
+      "hotel": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 10520,
+          "complete": true,
+          "sha256": "1ca38efe9f8dbd18de3362246430953ed7d08abadb24070680263469697940d0"
+        }
+      },
+      "loop-closure": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 13834,
+          "complete": true,
+          "sha256": "8e30d26419d53c381ae4f31881abbc17c84f9af801de82298d44d64aebd2cd9c"
+        }
+      },
+      "low-overlap": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 11952,
+          "complete": true,
+          "sha256": "c65a62161a61a6fdba70fa84b48bd21b3d572ab716d8f14ee1f10ee55b9b4538"
+        }
+      },
+      "resso": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6207,
+          "complete": true,
+          "sha256": "cdc9c0817a5ee1254a3e943b6cfaedc71a76d4fdee222dadcc4c78eb5063a2b2"
+        }
+      },
+      "studyroom": {
+        "errors": [],
+        "returncode": 0,
+        "status": "ok",
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 22757,
+          "complete": true,
+          "sha256": "9a174ba2d7582d22f0751a3976d1fd7e2a47c6f9890d3c5eb92b3e11ce19d741"
+        }
+      }
+    }
+  },
+  "validation_scope": "Structural replay against the pinned cases, including exact frontier agreement between modes. Not an independent objective or witness check.",
+  "variant_order": [
+    "whole",
+    "union"
+  ]
+}

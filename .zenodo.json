@@ -1,0 +1,35 @@
+{
+  "title": "Unit-ball coverage in fixed dimension: Lean proofs and reference code",
+  "upload_type": "software",
+  "description": "<p>Lean 4 proofs, reference code and experiments for the paper <em>On a unit ball placement problem: covering the most points in fixed dimension</em> (arXiv:2611.41110) and a revision in preparation.</p><p>Given N points in a space of fixed dimension D, where should a closed ball of radius one be placed so that it covers as many of them as possible? The proofs show that a best position can be found in O(N^D) time and linear space on an exact real machine with square roots. They also cover weights, balls and closed exteriors of any radii, faster bounds when few points fit together, matching of point clouds under translation, nearest centres for every number of covered points, and a reduction from hyperplane incidence. The proofs use Lean 4.36.0-rc2 and Mathlib, and no axioms other than the three standard axioms of Lean.</p><p>The archive also contains an exact Python solver for three dimensions, independent checks of the geometry, and an exact study of seven public point-cloud registration examples. The point-cloud data are not included. The Python and C++ programs are not verified in Lean.</p><p>The Lean proofs, programs and tests were produced with extensive use of AI systems directed by the author. The author is responsible for the content.</p>",
+  "creators": [
+    {
+      "name": "Petručeņa, Krišjānis",
+      "affiliation": "Institute of Mathematics and Computer Science, University of Latvia",
+      "orcid": "0009-0008-5713-5914"
+    }
+  ],
+  "keywords": [
+    "computational geometry",
+    "unit-ball placement",
+    "maximum coverage",
+    "exact geometric computation",
+    "point-cloud registration",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "mit-license",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2611.41110",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24682728",
+      "relation": "isNewVersionOf",
+      "resource_type": "software"
+    }
+  ]
+}

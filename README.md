@@ -1,47 +1,76 @@
-# Unit-ball coverage in fixed dimension: reference code and Lean proofs
+# Covering the most points with a unit ball
 
-Companion software for *On a unit ball placement problem: covering the most points in fixed dimension*, by Krišjānis Petručeņa. The problem is to place **one closed unit ball** so that it covers as many input sites as possible. A site exactly one unit from the centre counts.
+Lean 4 proofs, reference code and experiments for
 
-## Try the 3D reference
+> K. Petručeņa, *On a unit ball placement problem: covering the most points in fixed dimension*, [arXiv:2611.41110](https://arxiv.org/abs/2611.41110).
 
-From the root of the extracted source, using Python 3.11 or newer (standard library only):
+Given $N$ points in $\mathbb R^D$, where should we place a closed ball of radius one so that it covers as many of them as possible? For every fixed $D\ge2$ a best position can be found in $O(N^D)$ time and linear space. The model is exact real arithmetic with square roots. Points may repeat and need not be in general position.
+
+The Lean proofs go further than version 1 of the paper. They belong to a revision in preparation.
+
+## What Lean proves
+
+| Problem | Time | Space |
+| --- | --- | --- |
+| Cover the most points, or the largest total weight, with a unit ball | $O(N^D)$ | $O(N)$ |
+| Find a point in the most of $N$ closed balls and closed exteriors with any radii | $O(N^D)$ | $O(N)$ |
+| The planar case with $m$ weighted circles, $k$ of them distinct | $O(m\log m+k^2)$ | $O(m)$ |
+| Unit balls when only $Q$ of the $D$-subsets fit in a unit ball | $O(N\log N+Q)$ | $O(N)$ |
+| Match the most points of two separated clouds in $\mathbb R^3$ by a translation, $n$ points each | $O(n^4)$ | $O(n)$ |
+
+For each row Lean proves that one fixed program for each dimension returns a correct answer within these bounds, for every input. The library also proves
+
+- that a nearest centre to a given point can be found for every number of covered points,
+- how many fixed affine functions of the weights are needed to represent the optimum, and
+- a linear-time reduction from finding a hyperplane through the most integer points.
+
+The [guide to the proofs](formal/README.md) links each statement to its Lean theorem. It also says what is proved only in part and which definitions a reader should check. All proofs use only Lean's standard axioms.
+
+To check them, install [elan](https://github.com/leanprover/elan) and run
 
 ```sh
-cd research/max-cover-sphere
+cd formal
+lake exe cache get
+python3 -B check.py
+```
+
+The verified programs are far too large to run. Bit lengths, rounding and the Python and C++ code below are outside the proofs.
+
+## Try the solver in three dimensions
+
+The [reference solver](src/spatial_unit_coverage.py) takes integers or fractions and computes an exact centre. It needs Python 3.11 or newer and no packages. From the root of the repository:
+
+```sh
 PYTHONPATH=src python3 -B - <<'PY'
 from spatial_unit_coverage import solve
 
 points = [(-1, 0, 0), (1, 0, 0), (0, 0, 0), (3, 0, 0)]
 count, centre, labels = solve(points)
 print(count, labels)   # 3 (0, 1, 2)
-assert labels == tuple(i for i, p in enumerate(points) if centre.covers(p))
 PY
 ```
 
-The first two sites are exactly two units apart. Their midpoint is the only centre that covers both; it also covers the third site. The [reference solver](research/max-cover-sphere/src/spatial_unit_coverage.py) accepts integers or `fractions.Fraction`, computes an exact centre, and returns indices in the original zero-based order. `solver.py` is a separate floating-point prototype.
+The first two points are exactly two units apart, so only their midpoint covers both. `python3 -B run_geometry_audits.py` runs [14 independent checks](audit/README.md) of the solver and of the geometry in the paper. [`solver.py`](solver.py) is a separate floating-point prototype.
 
-## Reproduce the evidence
+## Aligning point clouds
 
-| Evidence | Where to start |
+If the rotation between two scans is known, each proposed match votes for a translation. The largest set of matches that agree is then a ball covering the most votes. [The registration study](benchmarks/registration/README.md) finds these sets exactly on seven public examples. In one of them 52 matches need a shift of 0.13 m and 53 need 27.73 m ([details](benchmarks/registration/nearest/README.md)).
+
+## Contents
+
+| Path | Contents |
 | --- | --- |
-| **14 finite geometry audits.** Run `python3 -B run_geometry_audits.py` at the archive root. Includes coplanar and lower-rank inputs, tangencies, missed-site search, reflected feasibility, singleton-tip transfer controls and the rational lower-bound construction. | [Test record](research/max-cover-sphere/audit/REPRODUCIBILITY.md) |
-| **Lean 4 proofs.** The finite planar candidate solver maximises depth for nonnegative weights on closed disks and their closed exteriors. Combined with the 3D reduction it gives an optimal placement, count and labels. | [Catalogue](lean-knowledge/CATALOGUE.md) · [checked examples](research/max-cover-sphere/formal/MaxCover/PlanarSpec.lean) · [verification receipt](research/max-cover-sphere/formal/verification.json) |
-| **Algorithmic bounds.** The proof of the quadratic-time, linear-workspace planar cutting algorithm and the fixed-dimensional bounds is in the paper. The Lean solver is a different, direct candidate scan; the Python checks are finite and do not establish asymptotic bounds. | [Implementation notes](research/max-cover-sphere/benchmarks/three_d/IMPLEMENTATION.md) |
+| [`formal/`](formal/README.md) | Lean proofs, catalogue of results, audit script and its receipt |
+| [`src/`](src/) | Exact solver for three dimensions and its geometry |
+| [`audit/`](audit/README.md) | Independent checks of the solver, the constructions and the registration results |
+| [`benchmarks/registration/`](benchmarks/registration/README.md) | Registration study: programs, results and timing logs |
 
-To rebuild the formal evidence in a fresh copy, install [elan](https://github.com/leanprover/elan), then run the following **from the archive root**:
+The tag [`v1.0.0`](https://github.com/KrisjanisP/unit-ball-coverage/tree/v1.0.0) is the version cited in arXiv v1 and archived as [10.5281/zenodo.24682728](https://doi.org/10.5281/zenodo.24682728). It has an older directory layout and 58 Lean results.
 
-```sh
-cd research/max-cover-sphere/formal
-lake exe cache get
-python3 -B check.py
-```
+## Use of AI
 
-Use the committed Lake manifest. A first installation needs network access for the pinned toolchain, dependencies and mathlib cache. The check builds the project and audits the transitive axioms for all **58 catalogued declarations**; it writes fresh receipts. The [proof library guide](lean-knowledge/README.md) explains their scope and fingerprints. No external research dataset is required.
+The Lean proofs, programs and tests were produced with extensive use of AI systems directed by the author. The author is responsible for the content.
 
-## Citation, license and source provenance
+## Citation and licence
 
-[CITATION.cff](CITATION.cff) identifies the software and author. Cite the **software version** you used, separately from the paper. The companion's release version is independent of the internal Lean package version.
-
-The code and Lean proofs are licensed under the [MIT License](LICENSE). Copyright (c) 2026 Krišjānis Petručeņa.
-
-[EXPORT_FILES.txt](EXPORT_FILES.txt) lists the original sources copied into this distribution. Reader documentation and verification receipts are maintained separately. The maintainer's `python3 -B export_sources.py --check` compares the copy with the original development workspace; it is not needed to run the archive.
+To cite the software, see [CITATION.cff](CITATION.cff). The code and proofs are available under the [MIT License](LICENSE). The point-cloud data come from [Babanazari and Fathian](https://github.com/ariarobotics/mc-vs-mc-registration). They have their own licence and are not included; a script downloads them.

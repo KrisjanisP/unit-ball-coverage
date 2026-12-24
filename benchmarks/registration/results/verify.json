@@ -1,0 +1,176 @@
+{
+  "status": "verified",
+  "manifest_sha256": "3ad007793314987848ce224a1c5afdeabab70770bbce33e64cd760c03ad067ab",
+  "script_sha256": {
+    "depth.py": "dc877cc0149321f6bb98bfa0cbe97d7f621414b7ff549c110554c254a2cb7d13",
+    "clique.py": "632f484b44b473090e8e014ce39925e45773758d90cacf8fc6f357271498c065",
+    "verify.py": "14f417e0d08c481c31bd8053140577d940515a45c78817d6f1f8ebf9681fc037"
+  },
+  "report_sha256": {
+    "depth": "fcb38a1d64c727193dca30cd0a96768aa370b9f00bc6fffc0e7071cfb992dc13",
+    "clique": "3d4901568b1d2cb16eb67bd3f0ac56020a7eef2d677e241d7b2bafa151043754"
+  },
+  "cases": [
+    {
+      "id": "studyroom",
+      "data_sha256": "0ec24b4e85a84c89c719f4697fe22a78346e3b1f1e866e60606fcfcfd09ed074",
+      "n": 1298,
+      "supplied_count": 139,
+      "maximum_depth": 157,
+      "depth_certificate": {
+        "boxes": 909,
+        "leaves": 455,
+        "max_level": 42,
+        "max_terminal_upper_bound": 157
+      },
+      "edges": 30510,
+      "clique_size": 160,
+      "mean_count": 153,
+      "clique_certificate": {
+        "core_size": 183,
+        "core_degree": 160,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 23
+      }
+    },
+    {
+      "id": "hotel",
+      "data_sha256": "cb77be31d74d2cdf0614c2286ddecde202f9651146f5adb691a4b977c6fcba65",
+      "n": 888,
+      "supplied_count": 27,
+      "maximum_depth": 36,
+      "depth_certificate": {
+        "boxes": 1505,
+        "leaves": 753,
+        "max_level": 41,
+        "max_terminal_upper_bound": 36
+      },
+      "edges": 2954,
+      "clique_size": 38,
+      "mean_count": 33,
+      "clique_certificate": {
+        "core_size": 59,
+        "core_degree": 38,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 20
+      }
+    },
+    {
+      "id": "loop-closure",
+      "data_sha256": "cc4e14503be482e1ca473aba82ac82a1baf783903de234cdc056d673faa50d9d",
+      "n": 5604,
+      "supplied_count": 42,
+      "maximum_depth": 53,
+      "depth_certificate": {
+        "boxes": 3777,
+        "leaves": 1889,
+        "max_level": 49,
+        "max_terminal_upper_bound": 53
+      },
+      "edges": 14448,
+      "clique_size": 56,
+      "mean_count": 53,
+      "clique_certificate": {
+        "core_size": 147,
+        "core_degree": 56,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 56
+      }
+    },
+    {
+      "id": "gazebo",
+      "data_sha256": "24490e75f78b4595b1796b4d363da64faa35c062ec397a0ac3b4a1379dead0ed",
+      "n": 5039,
+      "supplied_count": 193,
+      "maximum_depth": 203,
+      "depth_certificate": {
+        "boxes": 3103,
+        "leaves": 1552,
+        "max_level": 46,
+        "max_terminal_upper_bound": 203
+      },
+      "edges": 53521,
+      "clique_size": 210,
+      "mean_count": 197,
+      "clique_certificate": {
+        "core_size": 276,
+        "core_degree": 210,
+        "nodes": 42,
+        "branches": 41,
+        "explicit_colors": 864
+      }
+    },
+    {
+      "id": "forest",
+      "data_sha256": "9cc8094a980cc2863b02edfcbb7da09d55b91b646547a0984b73f3a8924d4b5e",
+      "n": 5413,
+      "supplied_count": 101,
+      "maximum_depth": 108,
+      "depth_certificate": {
+        "boxes": 1359,
+        "leaves": 680,
+        "max_level": 43,
+        "max_terminal_upper_bound": 108
+      },
+      "edges": 19964,
+      "clique_size": 110,
+      "mean_count": 104,
+      "clique_certificate": {
+        "core_size": 155,
+        "core_degree": 110,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 44
+      }
+    },
+    {
+      "id": "low-overlap",
+      "data_sha256": "b3108d16d3ecd8c96ce10929cb6491f3d7e065b5c901d708702244215f6c0a6a",
+      "n": 925,
+      "supplied_count": 13,
+      "maximum_depth": 22,
+      "depth_certificate": {
+        "boxes": 903,
+        "leaves": 452,
+        "max_level": 34,
+        "max_terminal_upper_bound": 22
+      },
+      "edges": 1279,
+      "clique_size": 23,
+      "mean_count": 19,
+      "clique_certificate": {
+        "core_size": 32,
+        "core_degree": 23,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 9
+      }
+    },
+    {
+      "id": "resso",
+      "data_sha256": "ba1b9e7f01d05d778ba3c6551d6fefa62a652819faf56f89aa1a9071c02a2d38",
+      "n": 2439,
+      "supplied_count": 31,
+      "maximum_depth": 36,
+      "depth_certificate": {
+        "boxes": 803,
+        "leaves": 402,
+        "max_level": 41,
+        "max_terminal_upper_bound": 36
+      },
+      "edges": 2645,
+      "clique_size": 39,
+      "mean_count": 32,
+      "clique_certificate": {
+        "core_size": 0,
+        "core_degree": 39,
+        "nodes": 1,
+        "branches": 0,
+        "explicit_colors": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+name = "maxcover"
+version = "0.1.0"
+defaultTargets = ["Lumii", "MaxCover"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "4dcd48f9a8a6bc61472af7148f179a36c4b47c75"
+
+# Checked library. Declaration names keep the `Lumii` prefix because the
+# Zenodo v1.0.0 release and the manuscripts cite them.
+[[lean_lib]]
+name = "Lumii"
+
+# Project examples and compatibility names.
+[[lean_lib]]
+name = "MaxCover"

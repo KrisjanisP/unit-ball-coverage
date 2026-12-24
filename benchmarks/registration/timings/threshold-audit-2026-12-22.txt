@@ -1,0 +1,65 @@
+PASS: 126 successful trials (six timed rounds); verified depths: studyroom=157, hotel=36, loop-closure=53, gazebo=203, forest=108, low-overlap=22, resso=36
+threshold log sha256 7c502e49e740947a7b6b384a9992c68ac8a781bc91e4c73e5bc1f840013dd6aa
+paired log sha256 00ce1e275fcfd756cbc76be1cfe50a53adef13a8bd669981d52cd643d12eccda
+manifest sha256 3ad007793314987848ce224a1c5afdeabab70770bbce33e64cd760c03ad067ab
+depth sha256 fcb38a1d64c727193dca30cd0a96768aa370b9f00bc6fffc0e7071cfb992dc13
+verify sha256 fd62a74b8eccee875ec7fdd70a413c38e340529df66eaab96bfb0d6182544cd4
+clique sha256 3d4901568b1d2cb16eb67bd3f0ac56020a7eef2d677e241d7b2bafa151043754
+threshold.py sha256 5b8bf30ef2f7bbd08644a8edcd4bc5545d641714d40c1aa4405d8ddbd6a8c21e
+test_threshold.py sha256 e722bc6a1c16f8c94a5bd92af70a34b0c4a2989b7b889cbb4608369e910a3fbb
+Recorded host: CPython 3.14.10 (optimize=0), Linux 6.8.0-149-generic x86_64, affinity=[6], CPU=Intel(R) Xeon(R) Gold 6442Y, started=2026-12-22T11:32:14.639077+00:00
+Counts per deterministic traversal. Repeated rows = candidate rows minus distinct labels.
+Share root skips: incoming threshold closed the root before a midpoint test. Uncertified: the share terminal bound exceeds its own witness.
+case         job        c  opt local  jobs   rows repeat    boxes root skip uncert.root uncert.all below opt.
+studyroom    whole    139  157   157     1   1298      0     1883         -           -          -          -
+studyroom    restart  139  157   157     6   1175    880     7354         -           -          -          -
+studyroom    share    139  157   157     6   1175    880     3534         1           1          5          5
+hotel        whole     27   36    36     1    888      0     1437         -           -          -          -
+hotel        restart   27   36    36     9    472    355     8491         -           -          -          -
+hotel        share     27   36    36     9    472    355     1833         2           2          8          8
+loop-closure whole     42   53    53     1   5604      0     3829         -           -          -          -
+loop-closure restart   42   53    53    14   1073    700    18940         -           -          -          -
+loop-closure share     42   53    53    14   1073    700     6094         1           1         12         12
+gazebo       whole    193  203   203     1   5039      0     4045         -           -          -          -
+gazebo       restart  193  203   203     6   1800   1379    17330         -           -          -          -
+gazebo       share    193  203   203     6   1800   1379     6840         0           0          5          5
+forest       whole    101  108   108     1   5413      0     1809         -           -          -          -
+forest       restart  101  108   108     7   1159    896    11173         -           -          -          -
+forest       share    101  108   108     7   1159    896     5877         0           0          4          4
+low-overlap  whole     13   22    22     1    925      0     1153         -           -          -          -
+low-overlap  restart   13   22    22    13    331    234     8257         -           -          -          -
+low-overlap  share     13   22    22    13    331    234     2371         2           2         11         11
+resso        whole     31   36    36     1   2439      0     1173         -           -          -          -
+resso        restart   31   36    36     9    432    324     5065         -           -          -          -
+resso        share     31   36    36     9    432    324     1231         1           1          8          8
+TOTAL        whole      -    -     -     7  21606      0    15329         -           -          -          -
+TOTAL        restart    -    -     -    64   6442   4768    76610         -           -          -          -
+TOTAL        share      -    -     -    64   6442   4768    27780         7           7         53         53
+'below opt.' compares the share witness with the restart optimum on the same job.
+Wall and process CPU ns: exact median [min..max]. Ratios divide medians (wall/CPU), rounded to three decimals. Overlap is closed range overlap (wall/CPU).
+TOTAL timings summarize the six within-round sums of observed worker times; they are not end-to-end times or extrapolations.
+case         job                                wall ns                             CPU ns      vs whole   ov.    vs restart   ov.
+studyroom    whole   222644924.5 [220197263..225820178] 222615389.5 [220193698..225813365]   1.000/1.000   Y/Y   0.282/0.282   N/N
+studyroom    restart   790383477 [779241604..797197221]   790367087 [779187294..797183187]   3.550/3.550   N/N   1.000/1.000   Y/Y
+studyroom    share   403601860.5 [398341562..417646598] 403597979.5 [398328560..404639069]   1.813/1.813   N/N   0.511/0.511   N/N
+hotel        whole      51593031.5 [51198947..52153205]    51585444.5 [51188438..52150077]   1.000/1.000   Y/Y   0.237/0.237   N/N
+hotel        restart   217723858 [215963267..219666191] 217720891.5 [215960161..219624828]   4.220/4.221   N/N   1.000/1.000   Y/Y
+hotel        share        60978001 [60548956..61471418]    60974872.5 [60546016..61468235]   1.182/1.182   N/N   0.280/0.280   N/N
+loop-closure whole     228784640 [227787703..230073024] 228780495.5 [227726486..230014758]   1.000/1.000   Y/Y   0.343/0.343   N/N
+loop-closure restart 667373878.5 [660190274..670640403] 667299137.5 [660177631..670590991]   2.917/2.917   N/N   1.000/1.000   Y/Y
+loop-closure share     278986629 [278192329..282239708]   278981129 [278178460..282190418]   1.219/1.219   N/N   0.418/0.418   N/N
+gazebo       whole     649153256 [645244880..653618109] 649108519.5 [645230472..653561058]   1.000/1.000   Y/Y   0.261/0.261   N/N
+gazebo       restart 2491297983 [2413783396..2518183541] 2491040956.5 [2413723111..2518037541]   3.838/3.838   N/N   1.000/1.000   Y/Y
+gazebo       share   1012783336 [1001037881..1018332386] 1012740812.5 [1001017496..1018276772]   1.560/1.560   N/N   0.407/0.407   N/N
+forest       whole     211092857 [208763684..212070244]   211066906 [208749397..212055478]   1.000/1.000   Y/Y   0.239/0.239   N/N
+forest       restart   881891991 [872533256..957428592]   881856470 [872518365..957331678]   4.178/4.178   N/N   1.000/1.000   Y/Y
+forest       share   508806046.5 [505134550..510971296] 508786808.5 [505128927..510929304]   2.410/2.411   N/N   0.577/0.577   N/N
+low-overlap  whole      30354099.5 [30013629..30780595]    30349769.5 [30010389..30777563]   1.000/1.000   Y/Y   0.253/0.253   N/N
+low-overlap  restart   120086169 [117703639..120756935] 120082577.5 [117700339..120742861]   3.956/3.957   N/N   1.000/1.000   Y/Y
+low-overlap  share      45363377.5 [44889620..45787838]      45334265 [44886546..45783800]   1.494/1.494   N/N   0.378/0.378   N/N
+resso        whole        53135664 [52551535..54073289]    53132163.5 [52548290..54069896]   1.000/1.000   Y/Y   0.379/0.379   N/N
+resso        restart 140162774.5 [137652650..142008638]   140154293 [137640283..142005239]   2.638/2.638   N/N   1.000/1.000   Y/Y
+resso        share      51411623.5 [51075588..52324336]      51407925 [51072427..52320472]   0.968/0.968   N/N   0.367/0.367   N/N
+TOTAL        whole   1445231585.5 [1442875041..1456949815] 1445143268.5 [1442819789..1456802988]   1.000/1.000   Y/Y   0.272/0.272   N/N
+TOTAL        restart 5311566883.5 [5204523977..5390761723] 5311160436.5 [5204321546..5390295549]   3.675/3.675   N/N   1.000/1.000   Y/Y
+TOTAL        share   2362183160 [2351926300..2374642073] 2360811078.5 [2351768822..2364906955]   1.634/1.634   N/N   0.445/0.445   N/N

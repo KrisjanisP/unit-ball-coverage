@@ -1,28 +1,36 @@
 cff-version: 1.2.0
-message: "If you use the reference code, test instances or formal proofs, please cite this version of the software."
+message: "If you use the proofs, the code or the results, please cite the version you used."
 type: software
-title: "Unit-ball coverage in fixed dimension: reference code and Lean proofs"
-version: "1.0.0"
-doi: "10.5281/zenodo.24682728"
-date-released: "2026-11-30"
+title: "Unit-ball coverage in fixed dimension: Lean proofs and reference code"
+version: "1.1.0"
 license: MIT
 authors:
   - given-names: "Krišjānis"
     family-names: "Petručeņa"
     orcid: "https://orcid.org/0009-0008-5713-5914"
-    affiliation: "Institute of Mathematics and Computer Science of the University of Latvia"
+    affiliation: "Institute of Mathematics and Computer Science, University of Latvia"
 repository-code: "https://github.com/KrisjanisP/unit-ball-coverage"
 abstract: >-
-  Software accompanying the paper "On a unit ball placement problem: covering the
-  most points in fixed dimension". For rational sites in three dimensions, the
-  Python reference returns a centre of an optimal closed unit ball, the number
-  of sites it covers and their original indices. The distribution includes
-  independent finite geometry checks and Lean 4 proofs for a finite planar
-  solver and its use in three-dimensional placement. The faster cutting
-  algorithm's worst-case time and space bounds are proved in the paper.
+  Lean 4 proofs that a closed unit ball covering the most of N points in fixed
+  dimension D can be found in O(N^D) time and linear space, with extensions to
+  weights, arbitrary radii, sparse inputs and point-cloud matching. Also an exact
+  Python solver for three dimensions, independent geometry checks and an exact
+  study of seven public registration examples.
 keywords:
   - computational geometry
   - unit-ball placement
   - maximum coverage
   - exact geometric computation
+  - point-cloud registration
   - Lean 4
+  - formal verification
+references:
+  - type: article
+    title: "On a unit ball placement problem: covering the most points in fixed dimension"
+    authors:
+      - given-names: "Krišjānis"
+        family-names: "Petručeņa"
+        orcid: "https://orcid.org/0009-0008-5713-5914"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.41110"
+    notes: "arXiv:2611.41110"

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Run the manuscript's 14 finite geometry audits with stock Python."""
+"""Run the 14 finite geometry audits. Standard library only."""
 import os
 from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent / 'research/max-cover-sphere'
-# Keep in sync with paper/fixed-dimension/review_bundle.py in the source tree.
+ROOT = Path(__file__).resolve().parent
 CHECKS = ('stopped_circle_depth', 'stopped_partition', 'cutting_cell_predicates',
           'cutting_level_budget', 'cutting_greedy_net', 'cutting_trace_catalogue',
           'cutting_merge_net', 'cutting_merge_reduce', 'fixed_dimension_cap_lift',
