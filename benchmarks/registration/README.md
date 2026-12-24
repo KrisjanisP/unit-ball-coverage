@@ -91,28 +91,28 @@ No raw exports are included.
 | `resso` | RESSO 0-12 | 2439 | 0.05 | 31 | 32 | 36 | 36 | 39 | 0/1 |
 
 We treat each decimal as an exact rational. Each `proposals` row has its
-own label and a source and target point \(p_i,q_i\). Take the upper left
-\(3\times3\) block \(A\) and the first three entries \(t_0\) of the fourth
+own label and a source and target point $`p_i,q_i`$. Take the upper left
+$3\times3$ block $A$ and the first three entries $`t_0`$ of the fourth
 column of the row-major `pose` matrix in the `sets` entry with `id` equal
-to `reference`. The votes are \(v_i=q_i-Ap_i\).
-The tolerance \(r\) is `evidence.diagnosticTolerance`, equal here to
+to `reference`. The votes are $`v_i=q_i-Ap_i`$.
+The tolerance $r$ is `evidence.diagnosticTolerance`, equal here to
 `voxelSize` and half of `epsilon`. See the viewer's [units](https://github.com/ariarobotics/mc-vs-mc-registration/blob/3dd8db07a476f03d8479d919c11b12e74a783adc/website/src/components/RealWorldExplorer.astro#L47),
 [pose handling](https://github.com/ariarobotics/mc-vs-mc-registration/blob/3dd8db07a476f03d8479d919c11b12e74a783adc/website/src/lib/real-world-viewer.ts#L214-L236)
 and [residual test](https://github.com/ariarobotics/mc-vs-mc-registration/blob/3dd8db07a476f03d8479d919c11b12e74a783adc/website/src/lib/real-world-viewer.ts#L592-L612).
 
-- **Reference** counts \(S(t_0)\), where \(S(t)=\{i:\|v_i-t\|\le r\}\).
+- **Reference** counts $`S(t_0)`$, where $`S(t)=\{i:\lVert v_i-t\rVert \le r\}`$.
   The resulting labels reproduce the supplied reference labels exactly.
-- **Joint** maximizes \(|S(t)|\) over all real translations.
+- **Joint** maximizes $|S(t)|$ over all real translations.
 - **Clique** maximizes the number of labels with all pair distances at
-  most \(2r\). This graph depends on \(A\). Section 8 of the cited paper
+  most $2r$. This graph depends on $A$. Section 8 of the cited paper
   instead studies rigid motions with a rotation-invariant test based on
   differences of interpoint distances. The seven website exports include
   RESSO in addition to the five benchmark datasets in that study.
 - **Mean** and **Refit** give the minimum and maximum total coverage over
-  the labelled maximum cliques \(C\). Mean takes the average vote in
-  \(C\). Refit maximizes \((N+1)|S(t)\cap C|+|S(t)|\), assigning weight
-  \(N+2\) inside \(C\) and 1 elsewhere. This first maximizes hits
-  inside \(C\), then total hits. **Losses** counts cliques whose refit
+  the labelled maximum cliques $C$. Mean takes the average vote in
+  $C$. Refit maximizes $(N+1)|S(t)\cap C|+|S(t)|$, assigning weight
+  $N+2$ inside $C$ and 1 elsewhere. This first maximizes hits
+  inside $C$, then total hits. **Losses** counts cliques whose refit
   falls short of Joint, divided by the number of maximum cliques.
 
 Both totals include hits outside the chosen clique. This occurs for 25
@@ -140,24 +140,24 @@ find every isolated optimum in other inputs. The depth report records
 the witness and summary statistics; verification reruns the bound.
 
 The clique bound uses degree deletions, proper colourings and branching.
-Enumeration has to retain ties. With \(k>0\) vertices still needed, it
-can delete vertices of degree below \(k-1\) and prune a branch covered
-by fewer than \(k\) colours. The include branch retains the selected
+Enumeration has to retain ties. With $k>0$ vertices still needed, it
+can delete vertices of degree below $k-1$ and prune a branch covered
+by fewer than $k$ colours. The include branch retains the selected
 vertex's neighbours and the exclude branch removes that vertex alone.
 
 Every reported count survives independent vote displacements of at
-most \(\delta=10^{-8}\) metres. Identical graphs at \(2(r\pm\delta)\)
+most $\delta=10^{-8}$ metres. Identical graphs at $2(r\pm\delta)$
 fix the whole maximum-clique family. Contracted witnesses at
-\(r-\delta\) match upper bounds at \(r+\delta\), also for each weighted
-refit. Endpoint checks use \(r\pm\delta\) for the fixed translation and
-\(r\pm2\delta\) for the recomputed means. The extra \(\delta\) allows
+$r-\delta$ match upper bounds at $r+\delta$, also for each weighted
+refit. Endpoint checks use $r\pm\delta$ for the fixed translation and
+$r\pm2\delta$ for the recomputed means. The extra $\delta$ allows
 the mean to move too. No claim concerns the stability of every
 maximizing translation.
 
 The exported matrices have positive determinants and nonzero Frobenius
-defects \(\|A^{\mathsf T}A-I\|_F<10^{-13}\). All source norms are below
+defects $`\lVert A^{\mathsf T}A-I\rVert _F<10^{-13}`$. All source norms are below
 100 metres. Passing to the polar rotation moves each vote by less than
-\(10^{-11}\) metres, within the checked margin. The [Lean library](../../formal/README.md)
+$10^{-11}$ metres, within the checked margin. The [Lean library](../../formal/README.md)
 proves the mathematical implications of these hypotheses and of the
 certificate rules. Parsing, search, data values and replay are Python
 checks. They are separate from the machine proofs of the asymptotic bounds.

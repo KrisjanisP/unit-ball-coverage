@@ -80,18 +80,18 @@ the fixed-dimensional paper. It works with the original closed balls.
   point on the frontier of an individual member. Applied on a section
   sphere, the frontier is relative to that sphere.
 - `exists_tight_closedBall_max`: take a nonempty finite labelled input in a
-  nontrivial real normed space and a common radius \(r\ge0\). **Some** global
-  maximizer has a site at distance exactly \(r\). No maximizer is assumed
+  nontrivial real normed space and a common radius $r\ge0$. **Some** global
+  maximizer has a site at distance exactly $r$. No maximizer is assumed
   as an input: the bounded natural-valued score attains a maximum. The
   balls of the covered labels intersect in a nonempty proper closed set.
   Moving to the frontier given by the first theorem keeps all those labels.
-- `dist_anchor_le_iff`: in a real inner-product space, on \(\|u\|=r\),
-  the ball with centre \(p+u\) covers \(q\) exactly when
-  \(\|q-p\|^2/2\le\langle q-p,u\rangle\). The proof divides by neither
-  \(r\) nor \(\|q-p\|\). `closedBallDepth_on_anchor` lifts this to equality
+- `dist_anchor_le_iff`: in a real inner-product space, on $\lVert u\rVert =r$,
+  the ball with centre $p+u$ covers $q$ exactly when
+  $\lVert q-p\rVert ^2/2\le\langle q-p,u\rangle$. The proof divides by neither
+  $r$ nor $\lVert q-p\rVert$. `closedBallDepth_on_anchor` lifts this to equality
   of the two counts, including for coincident sites with distinct labels.
 - `optimal_of_anchor_cap_maxima`: suppose that each input anchor is
-  supplied a vector maximizing its cap count on its radius-\(r\) sphere.
+  supplied a vector maximizing its cap count on its radius-$r$ sphere.
   Selecting any greatest returned score gives an optimal ambient centre.
   The cap membership predicate at that centre identifies precisely the
   original covered labels. This contract neither implements the cap
@@ -204,11 +204,11 @@ each circle, and the contacts of distinct circles. The two
 [circle-intersection formulas](Lumii/PlanarContacts.lean) give exactly the
 points satisfying both rim equations; a tangency gives a single point.
 
-Why can the list replace the entire plane? For any point \(x\), intersect
+Why can the list replace the entire plane? For any point $x$, intersect
 all the closed sides that contain it. If the origin is not in that
 intersection, a boundary point satisfies the same sides and lies on some
-rim \(C\). If the mark on \(C\) does not work, take a boundary relative
-to the connected circle \(C\): a different rim is tight there.
+rim $C$. If the mark on $C$ does not work, take a boundary relative
+to the connected circle $C$: a different rim is tight there.
 [`exists_feature_retaining`](Lumii/PlanarFrontier.lean) proves this even when
 only exterior sides were requested. The argument preserves both sides at
 an equality, so it works for arbitrary **nonnegative real weights**.
@@ -217,28 +217,28 @@ an equality, so it works for arbitrary **nonnegative real weights**.
 the plane. For natural weights, `PlanarCandidates.place_spec` now returns
 an optimal 3D centre, count and exact original indices with **no solver
 argument or optimality hypothesis**. Lean bounds the candidate count by
-\(1+m+2m^2\); the direct method can rescore each candidate against all
-\(m\) circles. The cutting search uses this result to prove that a
+$1+m+2m^2$; the direct method can rescore each candidate against all
+$m$ circles. The cutting search uses this result to prove that a
 winning witness exists, without running the global scan.
 
 ## `Lumii.PlaneCut`
 
 [Import the cutting modules](Lumii/PlaneCut.lean). The main theorem is
-[`Ram.grouped_planar_depth`](Lumii/PlaneCut/Ram/Fast.lean). For \(m\ge1\)
+[`Ram.grouped_planar_depth`](Lumii/PlaneCut/Ram/Fast.lean). For $m\ge1$
 labelled circles with ordinary positive radii and independent nonnegative
 real weights, one deterministic machine returns a point of greatest depth
 and its exact score. The inside weight pays throughout the closed disk,
 the outside weight throughout its closed exterior, **both** on the rim.
 Coincidences, tangencies and multiple intersections are allowed.
 
-Write \(k\) for the number of distinct pairs (centre, radius). One finite
-program and positive natural constants \(T,W\) are fixed before the input
+Write $k$ for the number of distinct pairs (centre, radius). One finite
+program and positive natural constants $T,W$ are fixed before the input
 size, circles or weights. The same execution satisfies
 
-\[
+$$
  t\le T\bigl(m(1+\lceil\log_2 m\rceil)+k^2\bigr),\qquad
  t\le Tm^2,\qquad \text{live words at every step}\le Wm.
-\]
+$$
 
 [`Ram.Fast.indexed`](Lumii/PlaneCut/Ram/Fast/Run.lean) chooses the winning
 point **before** quantifying over permutations of the input rows. Even if
@@ -258,8 +258,8 @@ address 87, the first instruction **after** the insertion grouper.
 [`Fast.handoff`](Lumii/PlaneCut/Ram/Fast/Run.lean) identifies every later
 state with the [relocated](Lumii/PlaneCut/Ram/Device/Relocate.lean) grouped
 search. [`Dfs.grouped_spec`](Lumii/PlaneCut/Ram/Dfs/Quadratic.lean) bounds
-that search by \(C(k+1)^2\) steps and \(D(k+1)\) live words from any
-initial scratch registers, for fixed \(C,D\). The two time budgets
+that search by $C(k+1)^2$ steps and $D(k+1)$ live words from any
+initial scratch registers, for fixed $C,D$. The two time budgets
 add; their storage budgets take a maximum. [`Ram.closed_planar_depth`](Lumii/PlaneCut/Ram/ClosedDepth.lean)
 uses insertion grouping instead. It proves the quadratic bound but can
 spend quadratic time grouping distinct rows.
@@ -281,8 +281,8 @@ conditions for arbitrary inputs, without guaranteeing short leaf lists.
   the following interval score independently from the incoming interval.
   [`Edge.search_spec`](Lumii/PlaneCut/Boundary.lean) covers a supporting
   rim, simultaneous contacts, tangencies and empty streams. The
-  [two-circle control](Lumii/PlaneCut/Tangent.lean) has scores \(1,4,2\);
-  the returned pair is exactly \(((0,0),4)\).
+  [two-circle control](Lumii/PlaneCut/Tangent.lean) has scores $1,4,2$;
+  the returned pair is exactly $((0,0),4)$.
 - [Cells](Lumii/PlaneCut/Cells.lean) proves that a discarded key can be
   scored at the probe everywhere **inside** the child. New boundary
   features use the parent record. At a leaf the local and global candidate
@@ -325,8 +325,8 @@ the parent, `sample_nonempty` rules out an empty sample.
 3. [Equal-sized merges](Lumii/PlaneCut/Reduce/Merge.lean) average the two
    frequency errors. [Root shortening](Lumii/PlaneCut/Reduce/Trim.lean)
    adds a geometric sum. [`compress_spec`](Lumii/PlaneCut/Reduce/Compress.lean)
-   gives error at most \(1/(16\rho)\) against the padded frequencies,
-   with at most a fixed multiple of \(\rho^4\) slots. These multiplicities
+   gives error at most $1/(16\rho)$ against the padded frequencies,
+   with at most a fixed multiple of $\rho^4$ slots. These multiplicities
    affect sampling only. The [dyadic parameter search](Lumii/PlaneCut/Reduce/Tune.lean)
    terminates using integer comparisons.
 4. [`Construction.summary`](Lumii/PlaneCut/Construction.lean) supplies
@@ -337,26 +337,26 @@ the parent, `sample_nonempty` rules out an empty sample.
    derives the remaining builder contracts and `Construction.indexed_spec`
    optimizes the original indexed weighted score, including coincident inputs.
 
-**What has been counted.** With \(s\) keys at one parent, at most
-\(2s\) records are emitted per edge. The initial scan and corrections
-charge at most \(9s\) summand evaluations per edge.
+**What has been counted.** With $s$ keys at one parent, at most
+$2s$ records are emitted per edge. The initial scan and corrections
+charge at most $9s$ summand evaluations per edge.
 Across disjoint parents [pair counts](Lumii/PlaneCut/Pairs.lean) sum to
-at most \(k^2\), where \(k\) is the distinct count at the root.
+at most $k^2$, where $k$ is the distinct count at the root.
 [Budget](Lumii/PlaneCut/Budget.lean) derives level sizes, list thresholds
-and the leaf bound. For \(k>0\) and fixed builder parameters,
+and the leaf bound. For $k>0$ and fixed builder parameters,
 [Charges](Lumii/PlaneCut/Charges.lean)
 proves a quadratic sum of scoring and conflict-test charges and at most
-\(4k\) active keys plus frame records on a live path. `resources` additionally
-assumes a bound \(C(s+1)(1+\log(s+1))^\beta\) on each invocation's local
-work and \(D(s+1)\) on its frame including pending work and scratch. It
-then bounds total work by a constant times \(k^2\) and peak words by \(4Dk\).
+$4k$ active keys plus frame records on a live path. `resources` additionally
+assumes a bound $C(s+1)(1+\log(s+1))^\beta$ on each invocation's local
+work and $D(s+1)$ on its frame including pending work and scratch. It
+then bounds total work by a constant times $k^2$ and peak words by $4Dk$.
 These charges concern the grouped search; preprocessing is separate.
 
-For \(s>0\), the two passes and final sample use [fewer than \(2s\)
+For $s>0$, the two passes and final sample use [fewer than $2s$
 catalogue requests](Lumii/PlaneCut/Reduce/Requests.lean), each with
-\(O((1+\log(s+1))^4)\) slots. [`Construction.mask_budget`](Lumii/PlaneCut/Reduce/Volume.lean)
-charges \((1+\#\text{masks})(1+\#\text{slots})^d\) per request, for any
-fixed natural \(d\). Assuming `Draws`, its sum is quadratic and the
+$O((1+\log(s+1))^4)$ slots. [`Construction.mask_budget`](Lumii/PlaneCut/Reduce/Volume.lean)
+charges $`(1+\#\text{masks})(1+\#\text{slots})^d`$ per request, for any
+fixed natural $d$. Assuming `Draws`, its sum is quadratic and the
 peak of the per-call reserves is linear. A reserve pays for the largest
 request and one waiting summary per merge level. These are mathematical
 charges, not a proof of the time to generate or compare masks.
@@ -373,7 +373,7 @@ therefore needs no geometric or sampling oracle.
 
 1. [`Stopped.measure_spec`](Lumii/PlaneCut/Measure.lean) bounds the
    structural work and peak reserve of the weighted list program by
-   \(C(m+1)^2\) and \(D(m+1)\), where \(m\) counts original labels.
+   $C(m+1)^2$ and $D(m+1)$, where $m$ counts original labels.
    The same run returns the exact score and a point attaining it. The
    [stage](Lumii/PlaneCut/Weighted/Stage.lean) charges compression, selection,
    drawing scans, boundary sweeps and child preparation. Comparisons may

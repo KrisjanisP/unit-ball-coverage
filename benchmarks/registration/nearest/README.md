@@ -55,7 +55,7 @@ exists. The recorded hashes identify the files kept here.
 ## Limits
 
 - The solver tries sets of at most three tight votes and takes
-  \(O(N^4)\) arithmetic operations in the worst case. It is separate from
+  $O(N^4)$ arithmetic operations in the worst case. It is separate from
   the cubic cutting algorithm of the paper.
 - The certificate can fail on degenerate supports. It succeeded on all
   seven inputs.

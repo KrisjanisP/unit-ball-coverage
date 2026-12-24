@@ -13,7 +13,7 @@ These scripts test the solver, the constructions in the paper and the registrati
 ## Calling the planar reference
 
 From the root of the repository, run this with `PYTHONPATH=src python3 -B`.
-The upper circle touches the lower one only at \((0,1)\). Forcing a split
+The upper circle touches the lower one only at $(0,1)$. Forcing a split
 with the lower circle exercises the parent edge sweep:
 
 ```python
